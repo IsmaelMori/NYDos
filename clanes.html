@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0e13">
+    <meta name="description" content="Clanes y linajes ninja del mod NYDo de Naruto para Minecraft: Kekkei Genkai, naturalezas, jutsus, bonos de miniclán y rareza.">
+    <title>Clanes Ninja | NYDo Wiki</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/busqueda.css">
+    <link rel="stylesheet" href="css/jutsus.css">
+    <link rel="stylesheet" href="css/clanes.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+</head>
+<body>
+
+<!-- HEADER GLOBAL CON BUSCADOR -->
+<header class="nydo-header">
+    <div class="topbar nydo-topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="index.html#inicio" class="brand">
+            <span class="brand-symbol">木</span>
+            <span class="brand-name">NYDo</span>
+        </a>
+        <div class="brand-description">
+            <strong>WIKI NO OFICIAL</strong>
+            <span>Mod de Naruto para Minecraft</span>
+        </div>
+        <div class="wiki-search-wrap" id="wikiSearch">
+            <div class="wiki-search-box">
+                <i class="fa-solid fa-magnifying-glass wiki-search-icon"></i>
+                <input type="search" id="wikiSearchInput" placeholder="Buscar clanes, jutsus..." autocomplete="off" aria-label="Buscar en toda la wiki" aria-controls="wikiSearchResults" aria-expanded="false">
+                <button type="button" id="wikiSearchClear" aria-label="Limpiar búsqueda" style="display:none;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="wikiSearchResults" class="wiki-search-results" role="region" aria-live="polite"></div>
+        </div>
+    </div>
+</header>
+
+<div class="page-overlay" id="pageOverlay"></div>
+<aside class="sidebar" id="sidebar" data-include="sidebar.html"></aside>
+
+<main class="jutsu-page cn-page">
+    <div class="cn-bg" id="cnBg" aria-hidden="true">
+        <!-- Imagen opcional: guarda la tuya como img/clanes-fondo.webp (si no existe, se ve el paisaje dibujado) -->
+        <img class="cn-bgimg" src="img/clanes-fondo.webp" alt="" decoding="async" onerror="this.remove()">
+        <i class="cn-tint on" style="--t:#e0452f"></i><i class="cn-tint"></i>
+        <svg class="cn-scene" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" focusable="false">
+            <circle cx="1100" cy="110" r="74" fill="rgba(244,235,217,.10)"/>
+            <circle cx="1100" cy="110" r="110" fill="none" stroke="rgba(244,235,217,.06)" stroke-width="2"/>
+            <path d="M0 260 L120 200 L220 250 L360 160 L480 240 L620 190 L760 260 L900 170 L1040 250 L1180 200 L1320 260 L1440 220 V400 H0Z" fill="rgba(244,235,217,.05)"/>
+            <path d="M0 312 Q180 232 340 302 T700 292 T1060 302 T1440 282 V400 H0Z" fill="rgba(244,235,217,.07)"/>
+            <path d="M232 392 V300 M330 392 V300 M214 300 H348 M224 318 H338" stroke="rgba(0,0,0,.45)" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M0 362 Q240 322 480 357 T960 352 T1440 342 V400 H0Z" fill="rgba(0,0,0,.38)"/>
+        </svg>
+        <div class="cn-petals" id="cnPetals"></div>
+    </div>
+
+    <div class="cn-wrap">
+
+        <!-- PORTADA -->
+        <section class="cn-hero" id="inicio">
+            <div class="cn-hero-plate cn-glass">
+                <img src="img/clanes.jpeg" alt="" class="cn-hero-img" aria-hidden="true" onerror="this.remove()">
+                <span class="cn-stamp" aria-hidden="true" translate="no">氏族</span>
+                <span class="cn-eyebrow">Herencia shinobi</span>
+                <h1>Clanes y <em>linajes</em></h1>
+                <p>Los linajes ninja y Kekkei Genkai del mod NYDo, sacados de los archivos internos: naturalezas, jutsus desbloqueables, especialidades, bonos de miniclán y la probabilidad real de que te toque cada uno.</p>
+                <ul class="cn-figures">
+                    <li><b>10</b><span>linajes</span></li>
+                    <li><b>5</b><span>elementos</span></li>
+                    <li><b>5</b><span>con bono de miniclán</span></li>
+                    <li><b>44,44%</b><span>sale Común</span></li>
+                </ul>
+                <a href="#linajes" class="cn-btn cn-jelly">Ver los clanes <i class="fa-solid fa-arrow-down"></i></a>
+            </div>
+
+            <div class="cn-cmd cn-glass">
+                <i class="fa-solid fa-terminal"></i>
+                <p><b>Admin / Singleplayer:</b> <code id="cnCmd">/clan set uchiha @p</code></p>
+                <button type="button" class="cn-copy cn-jelly" id="cnCopy" aria-label="Copiar comando"><i class="fa-regular fa-copy"></i></button>
+            </div>
+        </section>
+
+        <!-- LINAJES (se generan desde clanes.js) -->
+        <section id="linajes" class="cn-intro">
+            <span class="cn-eyebrow">Selección de linaje</span>
+            <h2>Las grandes familias</h2>
+            <p>Toca un sello del menú inferior o desplázate. Cada nombre de naturaleza, Kekkei Genkai y técnica te lleva a su propia página.</p>
+        </section>
+        <div id="cnClans"></div>
+
+        <!-- BONIFICACIONES -->
+        <section class="cn-sec" id="bonificaciones">
+            <span class="cn-eyebrow">MiniClanBuffHandler</span>
+            <h2>Bonificaciones de miniclán</h2>
+            <p class="cn-lead">Los clanes <b>no dan estadísticas permanentes</b>: no hay fuerza, vida, defensa o velocidad extra solo por tener el clan. Lo que sí existe es el sistema de miniclán, que da bonos si se cumple todo esto:</p>
+            <ol class="cn-rules">
+                <li>Perteneces a un miniclán.</li>
+                <li>Tienes sangre pura del mismo clan.</li>
+                <li>Hay compañeros del mismo clan conectados.</li>
+                <li>Están en tu dimensión y a máximo 32 bloques.</li>
+                <li>Cuenta hasta cinco compañeros cercanos.</li>
+            </ol>
+            <div class="cn-table" id="cnBuffs"></div>
+            <p class="cn-note"><i class="fa-solid fa-triangle-exclamation"></i><span><b>Ojo:</b> no son estadísticas que recibas solo por elegir el clan; dependen de las condiciones de arriba y se actualizan cada cierto tiempo.</span></p>
+        </section>
+
+        <!-- RAREZA -->
+        <section class="cn-sec" id="rareza">
+            <span class="cn-eyebrow">Probabilidades</span>
+            <h2>Rareza</h2>
+            <p class="cn-lead">Pesos de aparición del sistema de selección, suponiendo que todos los clanes participan en la misma tirada.</p>
+            <div class="cn-rarity" id="cnRarity"></div>
+        </section>
+
+        <!-- MEJOR CLAN -->
+        <section class="cn-sec" id="mejor-clan">
+            <span class="cn-eyebrow">Valoración</span>
+            <h2>¿Cuál es el mejor clan?</h2>
+            <p class="cn-lead">Según las habilidades registradas y su especialidad. Depende de cómo quieras pelear.</p>
+            <div class="cn-best" id="cnBest"></div>
+        </section>
+
+        <footer class="cn-footer">
+            <a href="index.html" class="brand-name">NYDo</a>
+            <p>El camino shinobi empieza con la herencia de tu clan.</p>
+            <a href="#inicio">Volver arriba ↑</a>
+        </footer>
+    </div>
+
+    <!-- Dock de sellos -->
+    <nav class="cn-dock cn-glass" id="cnDock" aria-label="Clanes"></nav>
+</main>
+
+<script src="js/script.js"></script>
+<script src="js/busqueda.js"></script>
+<script src="js/translate.js"></script>
+<script src="js/mobile-nav.js"></script>
+<script src="js/clanes.js" defer></script>
+</body>
+</html>

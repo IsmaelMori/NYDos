@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#140503">
+    <meta name="description" content="Cómo conseguir el Modo Sabio de los Sapos en el mod NYDo: misión Jiraiya VI, biomas, bug del Guerrero Sapo, activación y técnicas.">
+    <title>Modo Sabio de los Sapos | NYDo Wiki</title>
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/modo-sabio.css">
+</head>
+<body>
+    <div class="bg" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i></div>
+    <div class="frogs" id="frogs" aria-hidden="true"></div>
+
+    <!-- NAV flotante de cristal -->
+    <header class="nav glass">
+        <a href="jutsus.html#senjutsu" class="back jelly" aria-label="Volver a Senjutsu"><i class="fa-solid fa-arrow-left"></i></a>
+        <nav class="chips" id="chips" aria-label="Secciones">
+            <a href="#mision" data-s="mision">Jiraiya VI</a>
+            <a href="#biomas" data-s="biomas">Biomas</a>
+            <a href="#guerrero" data-s="guerrero">Guerrero Sapo</a>
+            <a href="#sabio" data-s="sabio">Modo Sabio</a>
+            <a href="#tecnicas" data-s="tecnicas">Técnicas</a>
+            <a href="#stats" data-s="stats">Stats</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="eye reveal" aria-hidden="true"></div>
+            <span class="eyebrow reveal">Senjutsu · Monte Myōboku</span>
+            <h1 class="reveal">MODO SABIO<span>DE LOS SAPOS</span></h1>
+            <p class="lead reveal">Un sapo te lleva al monte, caminas sus biomas, derrotas al Guerrero Sapo y, al cerrar la última misión, despiertas el Modo Sabio.</p>
+            <div class="facts reveal"><span>Nivel ninja 25</span><i></i><span>Rango B</span><i></i><span>1 espacio libre</span></div>
+            <a href="#mision" class="btn primary jelly reveal">Comenzar<i class="fa-solid fa-arrow-down"></i></a>
+        </section>
+
+        <!-- 01 · JIRAIYA VI -->
+        <section class="chapter" id="mision">
+            <div class="wrap">
+                <span class="num" aria-hidden="true">01</span>
+                <div class="head reveal">
+                    <span class="eyebrow">Misión · Jiraiya VI</span>
+                    <h2>La carta de los seis paisajes</h2>
+                </div>
+                <p class="flow reveal"><b>Habla con el sapo</b> junto a Jiraiya<i class="fa-solid fa-arrow-right"></i><b>Recibe la carta</b><i class="fa-solid fa-arrow-right"></i>El sapo <b>te lleva a las otras zonas</b>, empezando por Snowy Mountain Pass</p>
+                <div class="vid reveal" data-video="vid/cartaSapo.mp4" data-poster="img/cartaSapo-poster.jpg" data-title="El sapo te lleva a las otras zonas"><span class="cap glass"><i class="fa-solid fa-frog"></i>El sapo te lleva</span></div>
+            </div>
+        </section>
+
+        <!-- 02 · BIOMAS -->
+        <section class="chapter" id="biomas">
+            <div class="wrap">
+                <span class="num" aria-hidden="true">02</span>
+                <div class="head reveal">
+                    <span class="eyebrow">Detalles de la misión</span>
+                    <h2>Camina <em>30 s</em> en cada bioma</h2>
+                    <p>A pie y en este orden. Teletransportarte no cuenta.</p>
+                </div>
+
+                <div class="prog reveal"><span><b id="done">0</b> / 6</span><div class="bar" aria-hidden="true"><i id="barFill"></i></div><button type="button" class="reset jelly" id="reset"><i class="fa-solid fa-rotate-left"></i>Reiniciar</button></div>
+
+                <div class="path reveal">
+                    <label class="biome"><input type="checkbox" data-k="b1"><span class="orb"><i class="fa-solid fa-check"></i><em>1</em></span><b>Frozen High Peaks</b><small>30 s</small></label>
+                    <label class="biome"><input type="checkbox" data-k="b2"><span class="orb"><i class="fa-solid fa-check"></i><em>2</em></span><b>Snowy Mountain Pass</b><small>30 s</small></label>
+                    <label class="biome"><input type="checkbox" data-k="b3"><span class="orb"><i class="fa-solid fa-check"></i><em>3</em></span><b>Thawing Ridges</b><small>30 s</small></label>
+                    <label class="biome"><input type="checkbox" data-k="b4"><span class="orb"><i class="fa-solid fa-check"></i><em>4</em></span><b>Weathered Peaks</b><small>30 s</small></label>
+                    <label class="biome"><input type="checkbox" data-k="b5"><span class="orb"><i class="fa-solid fa-check"></i><em>5</em></span><b>Myoboku Highlands</b><small>30 s</small></label>
+                    <label class="biome"><input type="checkbox" data-k="b6"><span class="orb"><i class="fa-solid fa-check"></i><em>6</em></span><b>Sage Spires</b><small>30 s</small></label>
+                </div>
+                <p class="after reveal"><i class="fa-solid fa-person-walking"></i>Después usa la carta para hallar el santuario y habla con <b>Fukasaku</b> (rango ninja B).</p>
+            </div>
+        </section>
+
+        <!-- 03 · GUERRERO SAPO -->
+        <section class="chapter" id="guerrero">
+            <div class="wrap">
+                <span class="num" aria-hidden="true">03</span>
+                <div class="head reveal">
+                    <span class="eyebrow">Pruebas de Fukasaku</span>
+                    <h2>Misión del Guerrero Sapo</h2>
+                </div>
+
+                <div class="split">
+                    <div class="reveal">
+                        <ul class="forms">
+                            <li><i class="fa-solid fa-mountain"></i><span><b>Piedra</b> Ataque en onda: sal o salta.</span></li>
+                            <li><i class="fa-solid fa-water"></i><span><b>Torrente</b> Ataque en línea: muévete de lado.</span></li>
+                            <li><i class="fa-solid fa-location-crosshairs"></i><span><b>Aguja</b> Punto marcado: abandónalo.</span></li>
+                        </ul>
+                        <div class="timer">
+                            <div class="timer-ui">
+                                <div class="timer-bar" aria-hidden="true"><i id="timerFill"></i></div>
+                                <output id="timerOut" aria-live="polite">6.0 s</output>
+                            </div>
+                            <p>Tras cada esquiva, contraataca en <b>menos de 6 s</b>.</p>
+                            <button type="button" class="btn primary jelly" id="timerBtn">Esquivé</button>
+                        </div>
+                    </div>
+
+                    <aside class="bug glass reveal">
+                        <span class="tag"><i class="fa-solid fa-bug"></i>Bug conocido</span>
+                        <h3>El sapo no aparece</h3>
+                        <p>El pasto del campo impide que aparezca. Solución:</p>
+                        <ol>
+                            <li>Párate en el <b>centro del templo</b>.</li>
+                            <li>Mira hacia el <b>norte</b>.</li>
+                            <li>Rompe todo el <b>pasto o musgo</b> en <b>23 bloques</b> al frente.</li>
+                            <li>Agáchate <b>5 s</b> sobre el sello central.</li>
+                        </ol>
+                    </aside>
+                </div>
+
+                <div class="vid reveal" data-video="vid/3x3.mp4" data-poster="img/solucion-3x3-poster.jpg" data-title="Guerrero Sapo: esquivas y contraataques"><span class="cap glass"><i class="fa-solid fa-frog"></i>Esquivas y contraataques</span></div>
+            </div>
+        </section>
+
+        <!-- 04 · MODO SABIO -->
+        <section class="chapter" id="sabio">
+            <div class="wrap">
+                <span class="num" aria-hidden="true">04</span>
+                <div class="reward glass reveal">
+                    <div class="eye sm" aria-hidden="true"></div>
+                    <span class="eyebrow">Última misión</span>
+                    <h2>Recibes el Modo Sabio</h2>
+                    <p>Entrenamiento final: sube a la Aguja de la Tabla, ponte sobre el foco de piedra, agáchate y quédate inmóvil <b>120 s</b>. Al completar la última misión, el mod te lo entrega.</p>
+                </div>
+                <div class="vid reveal" data-video="vid/modosabio.mp4" data-poster="img/activacion-sabio-poster.jpg" data-title="Activación del Modo Sabio"><span class="cap glass"><i class="fa-solid fa-spa"></i>Activación</span></div>
+            </div>
+        </section>
+
+        <!-- 05 · TÉCNICAS -->
+        <section class="chapter" id="tecnicas">
+            <div class="wrap">
+                <span class="num" aria-hidden="true">05</span>
+                <div class="head reveal">
+                    <span class="eyebrow">Técnicas</span>
+                    <h2>Rasenshuriken y Ultra Big Ball Rasengan</h2>
+                </div>
+                <p class="req glass reveal"><i class="fa-solid fa-triangle-exclamation"></i><span>Para tenerlos debes usar antes el <b>Rasenshuriken normal</b> y el <b>Rasengan normal</b>.</span></p>
+                <div class="duo">
+                    <figure class="reveal"><div class="vid" data-video="vid/rasenshuriken-sabio.mp4" data-title="Rasenshuriken Masivo"></div><figcaption><b>Rasenshuriken Masivo</b><small>Requiere el Rasenshuriken normal</small></figcaption></figure>
+                    <figure class="reveal"><div class="vid" data-video="vid/odama-rasengan.mp4" data-title="Ultra Big Ball Rasengan"></div><figcaption><b>Ultra Big Ball Rasengan</b><small>Requiere el Rasengan normal</small></figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 · STATS -->
+        <section class="chapter" id="stats">
+            <div class="wrap">
+                <span class="num" aria-hidden="true">06</span>
+                <div class="head reveal">
+                    <span class="eyebrow">Usuarios del Modo Sabio</span>
+                    <h2>Mira sus stats</h2>
+                    <p>Carga la build de cada personaje en la calculadora de stats.</p>
+                </div>
+                <div class="stats">
+                    <a href="stats.html#build-jiraiya" class="stat jelly reveal"><span class="s-ic"><i class="fa-solid fa-frog"></i></span><span class="s-tx"><b>Jiraiya</b><small>Sabio de los Sapos</small></span><i class="fa-solid fa-arrow-right go"></i></a>
+                    <a href="stats.html#build-naruto" class="stat jelly reveal"><span class="s-ic"><i class="fa-solid fa-hurricane"></i></span><span class="s-tx"><b>Naruto</b><small>Naruto Uzumaki</small></span><i class="fa-solid fa-arrow-right go"></i></a>
+                    <a href="stats.html#build-minato" class="stat jelly reveal"><span class="s-ic"><i class="fa-solid fa-bolt"></i></span><span class="s-tx"><b>Minato</b><small>Cuarto Hokage</small></span><i class="fa-solid fa-arrow-right go"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer"><a href="index.html" translate="no">NYDo</a> · Modo Sabio de los Sapos <a href="#mision" class="up" aria-label="Volver arriba">↑</a></footer>
+    </main>
+
+    <script src="js/modo-sabio.js" defer></script>
+    <script src="js/translate.js"></script>
+</body>
+</html>

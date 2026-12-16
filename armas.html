@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armas | NYDo Wiki</title>
+
+    <!-- CSS GENERAL -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jutsus.css">
+    <link rel="stylesheet" href="css/busqueda.css">
+    <link rel="stylesheet" href="css/armas.css">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        /* ---------- TOPBAR (glass) ---------- */
+        .nydo-header { position: sticky; top: 0; z-index: 1000; }
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 20px;
+            background: rgba(8, 11, 18, .78) !important;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(229, 9, 32, .3);
+        }
+
+        /* ---------- BUSCADOR ---------- */
+        .wiki-search-wrap { flex: 1; max-width: 420px; margin: 0 auto; position: relative; }
+        .wiki-search-box {
+            display: flex;
+            align-items: center;
+            padding: 5px 14px;
+            background: rgba(19, 23, 34, .7);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 8px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, .4);
+            transition: border-color .2s, box-shadow .2s;
+        }
+        .wiki-search-box:focus-within { border-color: #e50920; box-shadow: 0 0 10px rgba(229, 9, 32, .3); }
+        .wiki-search-icon { margin-right: 10px; font-size: 14px; color: #ff5265; }
+        #wikiSearchInput {
+            width: 100%;
+            font: inherit;
+            font-size: 13px;
+            color: #eee2c9;
+            background: transparent;
+            border: 0;
+            outline: 0;
+        }
+        #wikiSearchInput::placeholder { color: #8d98aa; opacity: .8; }
+        #wikiSearchClear { padding: 2px 5px; font-size: 14px; color: #8d98aa; background: transparent; border: 0; cursor: pointer; }
+        #wikiSearchClear:hover { color: #fff; }
+        .wiki-search-results {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            z-index: 1100;
+            max-height: 320px;
+            overflow-y: auto;
+            background: rgba(14, 18, 28, .96);
+            border: 1px solid rgba(229, 9, 32, .4);
+            border-radius: 8px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .7);
+        }
+        .wiki-search-result {
+            display: block;
+            padding: 11px 14px;
+            color: #eee2c9;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            transition: background .15s;
+        }
+        .wiki-search-result:last-child { border-bottom: 0; }
+        .wiki-search-result:hover { background: rgba(229, 9, 32, .15); }
+        .wiki-search-result-page { display: block; margin-bottom: 3px; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #ff5265; }
+        .wiki-search-result-title { display: block; font-size: 13px; font-weight: 700; color: #f4f5fa; }
+        .wiki-search-result-description { display: block; margin-top: 3px; overflow: hidden; font-size: 11px; color: #a5adbd; white-space: nowrap; text-overflow: ellipsis; }
+        .wiki-search-empty { padding: 14px; font-size: 12px; text-align: center; color: #a5adbd; }
+
+        /* ---------- PANELES ----------
+           content-visibility evita pintar las secciones que aún no se ven */
+        .jutsu-panel {
+            background: linear-gradient(160deg, rgba(20, 25, 38, .78), rgba(11, 14, 22, .78)) !important;
+            border: 1px solid rgba(255, 255, 255, .08) !important;
+            border-radius: 22px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+            scroll-margin-top: 90px;
+            content-visibility: auto;
+            contain-intrinsic-size: auto 520px;
+        }
+        .category-nav a { transition: transform .2s ease, color .2s ease, border-color .2s ease; }
+        .category-nav a:hover { transform: translateY(-2px); }
+
+        /* ---------- TARJETAS DE ELEMENTOS ---------- */
+        .element-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+        .element-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+        .element-card:hover { transform: translateY(-4px); }
+        .element-card.ninja { --ninja: #4fb3ff; }
+        .element-card.ninja:hover { border-color: var(--ninja); box-shadow: 0 10px 25px rgba(79, 179, 255, .18); }
+        .element-card.ninja .element-symbol { display: inline-grid; place-items: center; }
+        .element-card.ninja .element-symbol img { width: 46px; height: 46px; image-rendering: pixelated; filter: brightness(3.2) contrast(1.1); }
+        .element-card.ninja .element-name { color: var(--ninja); }
+
+        /* ---------- BOTÓN TEMÁTICO: KEKKEI GENKAI ---------- */
+        .kg-teaser {
+            --a: #5fcf7a;
+            --b: #9b4dff;
+            --c: #ffb347;
+            position: relative;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 22px;
+            margin-top: 8px;
+            padding: 24px 26px;
+            overflow: hidden;
+            color: #f4f5fa;
+            text-decoration: none;
+            isolation: isolate;
+            background:
+                radial-gradient(70% 140% at 0% 0%, rgba(95, 207, 122, .2), transparent 60%),
+                radial-gradient(70% 140% at 100% 100%, rgba(155, 77, 255, .22), transparent 60%),
+                linear-gradient(135deg, #141a2a, #0b0e18);
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 22px;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .2);
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+        .kg-teaser::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--a), var(--b), var(--c));
+        }
+        .kg-teaser:hover,
+        .kg-teaser:focus-visible {
+            transform: translateY(-3px);
+            outline: 0;
+            border-color: rgba(255, 255, 255, .45);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .5), 0 0 30px rgba(155, 77, 255, .25);
+        }
+        .kg-teaser-icon {
+            display: grid;
+            place-items: center;
+            width: 70px;
+            height: 70px;
+            font-size: 30px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--a), var(--b));
+            border-radius: 20px;
+            box-shadow: 0 0 24px rgba(155, 77, 255, .45);
+        }
+        .kg-teaser-eyebrow { display: block; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--c); }
+        .kg-teaser h3 { margin: 4px 0 6px; font-size: 23px; line-height: 1.2; color: #fff; }
+        .kg-teaser p { margin: 0; font-size: 13px; line-height: 1.65; color: #b6bfd0; }
+        .portal-kg { margin-top: 8px; }
+        .kg-glyphs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .kg-glyphs span {
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--g);
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid color-mix(in srgb, var(--g) 45%, transparent);
+            border-radius: 9px;
+        }
+        .kg-teaser-go {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 20px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #11141d;
+            white-space: nowrap;
+            background: linear-gradient(135deg, #f2d08f, #e7b66d);
+            border-radius: 999px;
+            box-shadow: 0 6px 18px rgba(231, 182, 109, .3);
+        }
+        .kg-teaser-go i { transition: transform .25s ease; }
+        .kg-teaser:hover .kg-teaser-go i { transform: translateX(4px); }
+
+        /* ---------- RESPONSIVO ---------- */
+        @media (max-width: 720px) {
+            .topbar { padding: 8px 12px; gap: 10px; }
+            .kg-teaser { grid-template-columns: auto 1fr; padding: 20px 18px; gap: 16px; }
+            .kg-teaser-icon { width: 56px; height: 56px; font-size: 24px; border-radius: 16px; }
+            .kg-teaser h3 { font-size: 20px; }
+            .kg-teaser-go { grid-column: 1 / -1; justify-content: center; }
+        }
+        @media (hover: none) {
+            a.sage-card.sage-link:hover,
+            .element-card:hover,
+            .kg-teaser:hover { transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; animation: none !important; }
+        }
+
+        /* ---------- GUÍA (nube de sugerencias) ---------- */
+        #guiaNube { position: absolute; z-index: 99999; width: 290px; max-width: calc(100vw - 30px); pointer-events: none; transition: top .35s ease, left .35s ease; }
+        #guiaMensaje {
+            position: relative;
+            padding: 20px;
+            color: #fff;
+            background: rgba(15, 23, 42, .94);
+            border: 1px solid rgba(231, 182, 109, .8);
+            border-radius: 22px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .4);
+            pointer-events: auto;
+            animation: guiaEntrada .3s ease;
+        }
+        #guiaNumero { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #e7b66d; }
+        #guiaTitulo { margin: 10px 0; font-size: 21px; color: #fff; }
+        #guiaTexto { margin: 0; font-size: 13px; line-height: 1.7; color: #e2e8f0; }
+        .guiaAcciones { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 17px; }
+        .guiaAcciones button { padding: 9px 13px; font-size: 12px; border: 0; border-radius: 8px; cursor: pointer; }
+        #guiaSaltar { color: #cbd5e1; background: transparent; }
+        #guiaSiguiente { font-weight: 700; color: #111827; background: #e7b66d; }
+        #guiaFlecha {
+            position: absolute;
+            display: none;
+            width: 17px;
+            height: 17px;
+            background: rgba(15, 23, 42, .94);
+            border-top: 1px solid rgba(231, 182, 109, .8);
+            border-left: 1px solid rgba(231, 182, 109, .8);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+        .guia-destacada { position: relative; z-index: 99998 !important; outline: 2px solid #e7b66d !important; outline-offset: 5px; border-radius: 8px; scroll-margin-top: 100px; }
+        @keyframes guiaEntrada { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 480px) { #guiaNube { width: 260px; } }
+    </style>
+</head>
+<body>
+
+<!-- ==========================================
+     HEADER GLOBAL - NYDo WIKI
+========================================== -->
+<header class="nydo-header">
+    <div class="topbar nydo-topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <a href="index.html#inicio" class="brand">
+            <span class="brand-symbol">木</span>
+            <span class="brand-name">NYDo</span>
+        </a>
+
+        <div class="brand-description">
+            <strong>WIKI NO OFICIAL</strong>
+            <span>Mod de Naruto para Minecraft</span>
+        </div>
+
+        <!-- BUSCADOR GLOBAL -->
+        <div class="wiki-search-wrap" id="wikiSearch">
+            <div class="wiki-search-box">
+                <i class="fa-solid fa-magnifying-glass wiki-search-icon"></i>
+                <input type="search" id="wikiSearchInput" placeholder="Buscar..." autocomplete="off"
+                       aria-label="Buscar en toda la wiki" aria-controls="wikiSearchResults" aria-expanded="false">
+                <button type="button" id="wikiSearchClear" aria-label="Limpiar búsqueda" style="display:none;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="wikiSearchResults" class="wiki-search-results" role="region" aria-live="polite"></div>
+        </div>
+    </div>
+</header>
+
+<!-- FONDO DEL MENÚ MÓVIL (OVERLAY) -->
+<div class="page-overlay" id="pageOverlay"></div>
+
+<!-- MENÚ LATERAL -->
+<aside class="sidebar" id="sidebar" data-include="sidebar.html"></aside>
+
+<!-- =========================
+     CONTENIDO PRINCIPAL
+========================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <linearGradient id="armasMetal" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7d889c"/>
+            <stop offset=".42" stop-color="#f1f5fb"/>
+            <stop offset=".56" stop-color="#c2cbd9"/>
+            <stop offset="1" stop-color="#626d82"/>
+        </linearGradient>
+    </defs>
+</svg>
+
+<main class="jutsu-page armas-page" id="armasPage" data-open="false">
+
+    <div class="ap-top" id="inicio">
+        <div>
+            <a href="jutsus.html#kenjutsu" class="ap-back"><i class="fa-solid fa-arrow-left"></i> Volver a Jutsus</a>
+            <h1>Armero ninja</h1>
+            <p>Descripción, daño y receta de cada arma del mod.</p>
+        </div>
+        <label class="ap-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="armasQ" placeholder="Buscar arma..." autocomplete="off" aria-label="Buscar arma">
+        </label>
+    </div>
+
+    <div class="ap-filters" id="tabs" role="group" aria-label="Categorías"></div>
+
+    <div class="ap-layout">
+        <section class="ap-gallery" id="gallery" aria-label="Armas"></section>
+        <aside class="ap-detail" id="detail" aria-live="polite"></aside>
+    </div>
+    <div class="ap-scrim" id="scrim"></div>
+
+    <footer class="ap-foot">
+        <a href="index.html" class="brand-name">NYDo</a>
+        <p>El conocimiento de las artes shinobi comienza aquí.</p>
+        <a href="#inicio">Volver al inicio ↑</a>
+    </footer>
+</main>
+
+<script src="js/script.js" defer></script>
+<script src="js/busqueda.js" defer></script>
+<script>
+(() => {
+// Clases: b = hoja metálica, h = empuñadura, l = línea de detalle, g = detalle de acento, r = anillo, n = aguja
+const ART={
+kunai:`<path class="b" d="M100 8 130 76 100 120 70 76Z"/><path class="l" d="M100 24V108"/><path class="h" d="M91 120h18v40H91Z"/><path class="l" d="M91 132h18M91 144h18"/><circle class="r" cx="100" cy="174" r="14"/>`,
+shuriken:`<path class="b" d="M100 10 120 80 190 100 120 120 100 190 80 120 10 100 80 80Z"/><path class="l" d="M100 30V80M170 100H120M100 170V120M30 100H80"/><circle class="h" cx="100" cy="100" r="13"/>`,
+sword:`<path class="b" d="M100 6 112 30V126H88V30Z"/><path class="l" d="M100 22V118"/><rect class="h" x="70" y="126" width="60" height="12" rx="6"/><rect class="h" x="92" y="138" width="16" height="42" rx="4"/><path class="l" d="M92 148l16 8M92 160l16 8"/><circle class="g" cx="100" cy="188" r="6"/>`,
+big:`<path class="b" d="M74 22Q74 8 90 8H128Q142 8 142 22V128H74Z"/><circle class="h" cx="112" cy="38" r="7"/><circle class="h" cx="112" cy="62" r="5"/><path class="l" d="M90 22V118"/><rect class="h" x="56" y="128" width="104" height="12" rx="6"/><rect class="h" x="98" y="140" width="20" height="46" rx="5"/><path class="l" d="M98 152l20 8M98 166l20 8"/>`,
+fan:`<path class="b" d="M100 172 22 74A112 112 0 0 1 178 74Z"/><path class="l" d="M100 172 58 52M100 172V40M100 172 142 52"/><rect class="h" x="92" y="168" width="16" height="26" rx="5"/><circle class="g" cx="100" cy="86" r="10"/>`,
+scythe:`<rect class="h" x="94" y="30" width="12" height="164" rx="6"/><path class="b" d="M106 30C156 18 186 50 190 90 158 62 132 58 106 68Z"/><path class="l" d="M112 42C140 38 164 52 176 70"/><rect class="g" x="91" y="150" width="18" height="8" rx="3"/>`,
+needle:`<path class="n" d="M52 176 176 52" opacity=".6"/><path class="n" d="M24 148 148 24" opacity=".6"/><path class="n" d="M36 164 164 36"/><circle class="g" cx="36" cy="164" r="6"/><circle class="g" cx="52" cy="176" r="5" opacity=".6"/><circle class="g" cx="24" cy="148" r="5" opacity=".6"/>`,
+claw:`<path class="b" d="M54 16 80 112H48Z"/><path class="b" d="M100 6 116 112H84Z"/><path class="b" d="M146 16 152 112H120Z"/><rect class="h" x="38" y="112" width="124" height="44" rx="10"/><path class="l" d="M62 124v20M100 124v20M138 124v20"/>`,
+staff:`<rect class="h" x="92" y="14" width="16" height="172" rx="8"/><rect class="g" x="87" y="8" width="26" height="16" rx="6"/><rect class="g" x="87" y="176" width="26" height="16" rx="6"/><path class="l" d="M92 90h16M92 110h16"/>`,
+drill:`<path class="b" d="M100 8 138 150H62Z"/><path class="l" d="M84 118 118 100M78 140 126 118M92 80 112 70M96 50 106 46"/><rect class="h" x="88" y="150" width="24" height="36" rx="6"/>`,
+axe:`<rect class="h" x="94" y="12" width="12" height="176" rx="6"/><path class="b" d="M106 28C56 24 36 76 50 116 82 106 106 94 106 94Z"/><path class="l" d="M98 40C70 44 58 70 62 96"/><rect class="g" x="90" y="52" width="20" height="10" rx="3"/>`,
+twin:`<path class="b" d="M66 8 82 110H50Z"/><path class="b" d="M134 8 150 110H118Z"/><path class="l" d="M66 26V100M134 26V100"/><rect class="h" x="40" y="110" width="52" height="9" rx="4"/><rect class="h" x="108" y="110" width="52" height="9" rx="4"/><rect class="h" x="58" y="119" width="16" height="58" rx="5"/><rect class="h" x="126" y="119" width="16" height="58" rx="5"/>`
+};
+// Pega aquí la URL de la imagen de cada arma (https://... o una ruta como img/armas/kunai.png).
+// Si una está vacía o no carga, se usa la silueta.
+const IMG={
+  'Kunai':'',
+  'Shuriken':'',
+  'Fūma Shuriken':'',
+  'Kunai de tres puntas':'',
+  'Kunai del Dios del Trueno Volador':'',
+  'Kunai explosivo':'',
+  'Kunai Blade':'',
+  'Senbon':'',
+  'Senbon venenoso':'',
+  'Senbon de hielo':'',
+  'Cañón de brazo Senbon':'',
+  'Kusanagi':'',
+  'Kubikiribōchō':'',
+  'Samehada':'',
+  'Espada de Totsuka':'',
+  'Hiramekarei':'',
+  'Nuibari':'',
+  'Shibuki':'',
+  'Chokutō':'',
+  'Garra de tres hojas':'',
+  'Gunbai':'',
+  'Abanico gigante plegable':'',
+  'Bastón adamantino Nyoi':'',
+  'Kabutowari':'',
+  'Kiba Blades':'',
+  'Chakra Blades':'',
+  'Bone Sword':'',
+  'Bone Drill':'',
+  'Huesos de ceniza asesinos':'',
+  'Kagutsuchi Sword':'',
+  'Kamui Shuriken':'',
+  'Ishiken':'',
+  'Scythe de Hidan':'',
+  'Scythe de Madara':'',
+  'Espadas Raiton Supervibrato':'',
+  'Kris Blades':'',
+  'Espada ANBU':'',
+  'Hacha Senninka':'',
+};
+// recipe: grid (9 celdas) o list (sin forma fija); out = unidades
+const Fe='Lingote de hierro',Nug='Pepita de hierro';
+const W=[
+// 0 = armas ninja, 1 = espadas legendarias, 2 = otras armas
+[0,'Kunai','kunai','Arma arrojadiza básica. Sirve para atacar a distancia.','+4',{grid:['',Fe,'','',Fe,'','Hilo',Fe,'Hilo'],out:3}],
+[0,'Shuriken','shuriken','Estrella ninja arrojadiza para atacar a distancia.','Por verificar',{grid:['',Nug,'',Nug,Nug,Nug,'',Nug,''],out:3}],
+[0,'Fūma Shuriken','shuriken','Shuriken gigante, diseñado para lanzarse.','9–13 según ataque'],
+[0,'Kunai de tres puntas','kunai','Kunai especial del estilo de combate de Minato.','+4'],
+[0,'Kunai del Dios del Trueno Volador','kunai','Arma especial relacionada con el Hiraishin.',null],
+[0,'Kunai explosivo','kunai','Un kunai combinado con una etiqueta explosiva.','+4 (la explosión aparte)',{list:['1 Kunai','1 Etiqueta explosiva'],out:1}],
+[0,'Kunai Blade','kunai','Variante de arma basada en una hoja de kunai.','+11',{list:['3 Lingotes de hierro','1 Lana'],out:1}],
+[0,'Senbon','needle','Agujas ninja arrojadizas.','Por verificar',{grid:[Fe,'','','',Fe,'','','',Fe],out:32}],
+[0,'Senbon venenoso','needle','Agujas con veneno. Aplican veneno al impactar.','Daño directo por verificar',{list:['8 Senbon','1 Poción persistente de veneno fuerte'],out:8}],
+[0,'Senbon de hielo','needle','Agujas especiales de hielo.','+6'],
+[0,'Cañón de brazo Senbon','needle','Arma de marioneta que dispara agujas.','Por verificar',{list:['7 Senbon venenosos','1 Tabla de madera','1 Botón de madera'],out:1}],
+[1,'Kusanagi','sword','Espada legendaria de Orochimaru.','No confirmado'],
+[1,'Kubikiribōchō','big','Espada gigante de Zabuza para combate cuerpo a cuerpo.','+22'],
+[1,'Samehada','big','Espada viviente de Kisame, absorbe chakra.','+17'],
+[1,'Espada de Totsuka','sword','Arma espiritual del Susanoo de Itachi. Sella a los enemigos.','+16'],
+[1,'Hiramekarei','big','Espada de los Siete Espadachines de la Niebla. Concentra chakra y toma formas de armas.','No confirmado'],
+[1,'Nuibari','needle','Espada aguja para perforar objetivos.','No confirmado'],
+[1,'Shibuki','sword','Espada explosiva de los Siete Espadachines de la Niebla.','No confirmado'],
+[1,'Chokutō','sword','Espada recta usada por Sasuke.','+7',{grid:['',  'Bloque de hierro','','','Bloque de hierro','','Lana blanca','Palo','Hilo'],out:1}],
+[2,'Garra de tres hojas','claw','Garra de tres hojas para combate cercano.','+7',{grid:[Fe,Fe,Fe,'','Cuero','','','',''],out:1}],
+[2,'Gunbai','fan','Abanico de Madara, para defender y atacar.','+15'],
+[2,'Abanico gigante plegable','fan','Arma de Temari.','+4'],
+[2,'Bastón adamantino Nyoi','staff','Bastón de combate del Tercer Hokage.','No confirmado'],
+[2,'Kabutowari','axe','Hacha y martillo en una pieza. Rompe defensas.','No confirmado'],
+[2,'Kiba Blades','twin','Espadas gemelas relacionadas con la electricidad.','+15'],
+[2,'Chakra Blades','twin','Cuchillas para combatir con chakra.','+4'],
+[2,'Bone Sword','sword','Espada hecha de huesos.','+8'],
+[2,'Bone Drill','drill','Taladro óseo que ataca perforando.','+79'],
+[2,'Huesos de ceniza asesinos','sword','Arma del Shikotsumyaku.','Daño especial no confirmado'],
+[2,'Kagutsuchi Sword','sword','Espada de las llamas negras de Kagutsuchi.',null],
+[2,'Kamui Shuriken','shuriken','Shuriken especial del Kamui.',null],
+[2,'Ishiken','sword','Arma especial registrada en el mod.','+14'],
+[2,'Scythe de Hidan','scythe','Guadaña de tres hojas para atacar y obtener sangre.',null],
+[2,'Scythe de Madara','scythe','Guadaña de Madara.','+14'],
+[2,'Espadas Raiton Supervibrato','twin','Espadas del elemento Raiton.',null],
+[2,'Kris Blades','twin','Hojas Kris manifestadas mediante habilidades.',null],
+[2,'Espada ANBU','sword','Espada de combate de los ANBU.',null],
+[2,'Hacha Senninka','axe','Hacha de combate.','+8']
+];
+const art=t=>`<svg viewBox="0 0 200 200" role="img" aria-hidden="true">${ART[t]}</svg>`;
+const pic=w=>IMG[w[1]]?`<img src="${IMG[w[1]]}" alt="" data-t="${w[2]}" loading="lazy" referrerpolicy="no-referrer">`:art(w[2]);
+document.addEventListener('error',e=>{const el=e.target;if(el.tagName==='IMG'&&el.dataset.t)el.outerHTML=art(el.dataset.t)},true);
+
+const CATS=[
+  {n:'Armas ninja',d:'Lo que se lanza y se lleva en la bolsa: kunai, shuriken y senbon.'},
+  {n:'Espadas legendarias',d:'Las hojas de los grandes espadachines.'},
+  {n:'Otras armas',d:'Abanicos, guadañas, hachas y armas especiales.'}
+];
+const $=id=>document.getElementById(id);
+const page=$('armasPage');
+const mobile=matchMedia('(max-width:899px)');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const hasDmg=d=>!!d&&/^\+|^\d/.test(d);
+let cat=-1,q='',list=[],sel=-1;
+
+function filter(){
+  list=W.map((_,k)=>k).filter(k=>(cat<0||W[k][0]===cat)&&(!q||norm(W[k][1]).includes(q)));
+  if(!list.includes(sel))sel=list.length?list[0]:-1;
+}
+function renderTabs(){
+  const n=c=>c<0?W.length:W.filter(w=>w[0]===c).length;
+  $('tabs').innerHTML=[{n:'Todas'},...CATS].map((c,k)=>`<button type="button" data-c="${k-1}" ${k>0?`data-cat="${k-1}"`:''} aria-pressed="${k-1===cat}">${c.n}<b>${n(k-1)}</b></button>`).join('');
+}
+function tile(k){
+  const w=W[k],d=w[4];
+  return `<button type="button" class="tile" data-k="${k}" data-c="${w[0]}" aria-pressed="${k===sel}">
+    <span class="plate">${pic(w)}</span>
+    <span class="tname">${w[1]}</span>
+    <span class="tdmg ${hasDmg(d)?'':'none'}">${hasDmg(d)?d:'Sin dato'}</span></button>`;
+}
+function renderGallery(){
+  if(!list.length){$('gallery').innerHTML='<p class="empty">No hay armas con ese nombre. Prueba otra palabra o cambia de categoría.</p>';return}
+  const groups=[0,1,2].map(c=>[c,list.filter(k=>W[k][0]===c)]).filter(g=>g[1].length);
+  $('gallery').innerHTML=groups.map(([c,ks])=>`<section class="group" data-c="${c}">
+    <div class="group-head"><h2>${CATS[c].n}</h2><p>${CATS[c].d}</p><span>${ks.length}</span></div>
+    <div class="tiles">${ks.map(tile).join('')}</div></section>`).join('');
+}
+function renderDetail(){
+  const d=$('detail');
+  if(sel<0){d.innerHTML='';d.hidden=true;return}
+  d.hidden=false;
+  const [wc,name,type,desc,dmg,rec]=W[sel];
+  d.dataset.c=wc;
+  let craft;
+  if(!rec)craft='<p class="norecipe">Sin receta encontrada.</p>';
+  else craft=`<div class="craft-row">${rec.grid
+    ?`<div class="rgrid">${rec.grid.map(x=>`<div class="${x?'f':''}">${x}</div>`).join('')}</div>`
+    :`<ul class="rlist">${rec.list.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+    <div class="rout"><b>× ${rec.out}</b>${rec.grid?'receta con forma':'sin forma fija'}</div></div>`;
+  d.innerHTML=`<button type="button" class="d-close" id="dClose" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+    <div class="d-spot"><div class="plate">${pic(W[sel])}</div><span class="d-pos">${list.indexOf(sel)+1} de ${list.length}</span></div>
+    <div class="d-body">
+      <span class="d-cat">${CATS[wc].n}</span>
+      <h2>${name}</h2>
+      <p>${desc}</p>
+      <dl class="d-stat"><dt>Daño</dt><dd class="${hasDmg(dmg)?'has':''}">${dmg||'Sin dato'}</dd></dl>
+      <div class="d-craft"><h3>Crafteo</h3>${craft}</div>
+    </div>
+    <div class="d-nav">
+      <button type="button" data-go="-1"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+      <button type="button" data-go="1">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+    </div>`;
+}
+function markSelected(){
+  document.querySelectorAll('#gallery .tile').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===sel));
+}
+function setOpen(o){
+  page.dataset.open=o;
+  document.documentElement.style.overflow=o&&mobile.matches?'hidden':'';
+}
+function select(k,open){
+  sel=k;renderDetail();markSelected();
+  if(open&&mobile.matches){setOpen(true);const c=$('dClose');c&&c.focus()}
+}
+function go(dir){
+  if(!list.length)return;
+  const p=list.indexOf(sel);
+  select(list[(p+dir+list.length)%list.length],false);
+  const t=document.querySelector(`#gallery .tile[data-k="${sel}"]`);
+  if(t&&!(mobile.matches&&page.dataset.open==='true'))t.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function refresh(){renderTabs();filter();renderGallery();renderDetail();}
+
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=+b.dataset.c;setOpen(false);refresh()};
+$('armasQ').oninput=e=>{q=norm(e.target.value.trim());setOpen(false);refresh()};
+$('gallery').onclick=e=>{const b=e.target.closest('.tile');if(b)select(+b.dataset.k,true)};
+$('detail').onclick=e=>{
+  if(e.target.closest('#dClose')){setOpen(false);const t=document.querySelector(`#gallery .tile[data-k="${sel}"]`);t&&t.focus();return}
+  const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go);
+};
+$('scrim').onclick=()=>setOpen(false);
+mobile.addEventListener('change',()=>setOpen(false));
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&page.dataset.open==='true'){setOpen(false);return}
+  if(e.target.closest&&e.target.closest('input'))return;
+  if(e.key==='ArrowLeft')go(-1);
+  if(e.key==='ArrowRight')go(1);
+});
+refresh();
+})();
+</script>
+<script src="js/translate.js" defer></script>
+<script src="js/mobile-nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descargas | NYDo Wiki</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/descargas.css">
+<link rel="stylesheet" href="css/mobile-nav.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  <a href="index.html#inicio" class="brand"><span class="brand-symbol">木</span><span class="brand-name">NYDo</span></a>
+  <div class="brand-description"><strong>Wiki no oficial</strong><span>Mod de Naruto para Minecraft</span></div>
+</header>
+<div class="page-overlay" id="pageOverlay"></div>
+<aside class="sidebar" id="sidebar" data-include="sidebar.html"></aside>
+
+<main>
+<section class="jutsu-banner dojutsu-banner-custom" id="inicio">
+  <div class="banner-overlay"></div>
+  <div class="banner-glow" aria-hidden="true"></div>
+  <div class="banner-content">
+    <span class="jutsu-eyebrow"><i class="fa-solid fa-download"></i> CENTRO DE DESCARGAS</span>
+    <h1>DESCARGA <span>NYDo MOD</span></h1>
+    <p>El mod de Naruto para Minecraft Forge 1.20.1.</p>
+    <a class="jutsu-main-btn" href="https://drive.google.com/file/d/11RGXNJSjhxYULqQsKMxCNm80Cxb3qZ0y/view" target="_blank" rel="noopener noreferrer" data-goatcounter-click="descarga-nydo"><i class="fa-solid fa-download" aria-hidden="true"></i><strong>Descargar</strong><small>Google Drive</small></a>
+  </div>
+</section>
+<nav class="category-nav" aria-label="Secciones"><a href="#librerias">Librerías</a><a href="#instalar">Cómo instalar</a></nav>
+<section class="jutsu-panel" id="librerias">
+<div class="panel-heading"><div class="panel-icon red-icon"><i class="fa-solid fa-cubes"></i></div><h2>Librerías necesarias</h2></div>
+<p>Elige siempre la versión para 1.20.1 y Forge.</p>
+<div class="feature-grid">
+<a class="info-card" href="https://www.curseforge.com/minecraft/mc-mods/bendy-lib/files" target="_blank" rel="noopener noreferrer"><h3>Bendy-lib</h3><p>Dobla y anima el cuerpo del jugador.</p></a>
+<a class="info-card" href="https://www.curseforge.com/minecraft/mc-mods/geckolib/files" target="_blank" rel="noopener noreferrer"><h3>GeckoLib</h3><p>Modelos 3D y animaciones.</p></a>
+<a class="info-card" href="https://www.curseforge.com/minecraft/mc-mods/playeranimator/files" target="_blank" rel="noopener noreferrer"><h3>Player Animation</h3><p>Poses y sellos de manos.</p></a>
+<a class="info-card" href="https://www.curseforge.com/minecraft/mc-mods/terrablender/files" target="_blank" rel="noopener noreferrer"><h3>TerraBlender</h3><p>Generación de biomas.</p></a>
+</div>
+</section>
+<section class="jutsu-panel rinnegan-panel" id="instalar">
+<div class="panel-heading"><div class="panel-icon purple-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><h2>Cómo instalarlo</h2></div>
+<ol class="steps-grid">
+<li class="rinnegan-card"><h3>Instala Forge 1.20.1</h3><p><a href="https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html" target="_blank" rel="noopener noreferrer">Descarga Forge</a>, ábrelo y elige “Install client”.</p></li>
+<li class="rinnegan-card"><h3>Abre la carpeta mods</h3><p>Presiona <code>Windows + R</code>, pega <code id="ruta">%appdata%\.minecraft\mods</code><button type="button" class="copiar" id="copiar">Copiar</button></p><p>Si la carpeta no existe, créala.</p></li>
+<li class="rinnegan-card"><h3>Copia los archivos</h3><p>Pon dentro las 4 librerías y NYDo Mod (archivos <strong>.jar</strong>).</p></li>
+<li class="rinnegan-card"><h3>Juega</h3><p>En el launcher elige el perfil Forge 1.20.1 y presiona Jugar.</p></li>
+</ol>
+</section>
+<footer class="site-footer"><span class="brand-name">NYDo</span><p>Wiki del mod de Naruto para Minecraft.</p></footer>
+</main>
+
+<script src="js/script.js"></script>
+<script src="js/translate.js"></script>
+<script src="js/mobile-nav.js"></script>
+<script>
+document.getElementById("copiar").addEventListener("click", async (e) => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById("ruta").textContent);
+    e.target.textContent = "Copiado";
+  } catch (err) {
+    e.target.textContent = "Cópialo a mano";
+  }
+});
+</script>
+<!-- Contador privado (GoatCounter) -->
+<script data-goatcounter="https://nydowiki.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
