@@ -9,6 +9,26 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/descargas.css">
 <link rel="stylesheet" href="css/mobile-nav.css">
+<style>
+.btn-novedades{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:160px;height:160px;margin:12px auto 0;border:2px solid #ff8a4c;border-radius:0;background:#c0392b;color:#fff;font:inherit;cursor:pointer}
+.btn-novedades i{font-size:2rem}
+.btn-novedades:hover{background:#a93226}
+.novedades{position:fixed;inset:0;margin:auto;height:fit-content;width:min(720px,92vw);max-height:85vh;padding:0;border:1px solid #c0392b;border-radius:14px;background:#14141c;color:#eee;font-family:'Plus Jakarta Sans',sans-serif;text-align:left}
+.novedades[open]{display:flex;flex-direction:column}
+.novedades::backdrop{background:rgba(0,0,0,.75)}
+.novedades-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #333}
+.novedades-head h2{margin:0;font:700 1.15rem 'Cinzel',serif;color:#ff8a4c}
+.novedades-head button{background:none;border:0;color:#eee;font-size:2rem;line-height:1;cursor:pointer}
+.novedades-body{overflow-y:auto;padding:6px 18px 20px;line-height:1.6;min-height:0}
+.novedades details{border:1px solid #333;border-radius:10px;margin:8px 0;padding:0 14px}
+.novedades summary{cursor:pointer;font-weight:800;padding:11px 0}
+.novedades h3,.novedades h4{color:#ff8a4c;margin:14px 0 4px}
+.novedades ul{padding-left:20px;margin:6px 0 12px;list-style:disc}
+.novedades-body[hidden]{display:none}
+.novedades-idiomas{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px;border-bottom:1px solid #333}
+.novedades-idiomas button{padding:6px 12px;border:1px solid #ff8a4c;border-radius:0;background:none;color:#eee;font:inherit;cursor:pointer}
+.novedades-idiomas button[aria-pressed="true"]{background:#c0392b}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -30,7 +50,7 @@
     <a class="jutsu-main-btn" href="https://drive.google.com/file/d/11RGXNJSjhxYULqQsKMxCNm80Cxb3qZ0y/view" target="_blank" rel="noopener noreferrer" data-goatcounter-click="descarga-nydo"><i class="fa-solid fa-download" aria-hidden="true"></i><strong>Descargar</strong><small>Google Drive</small></a>
   </div>
 </section>
-<nav class="category-nav" aria-label="Secciones"><a href="#librerias">Librerías</a><a href="#instalar">Cómo instalar</a></nav>
+<nav class="category-nav" aria-label="Secciones"><a href="#librerias">Librerías</a><a href="#instalar">Cómo instalar</a><a href="#novedades-seccion">Todo lo nuevo</a></nav>
 <section class="jutsu-panel" id="librerias">
 <div class="panel-heading"><div class="panel-icon red-icon"><i class="fa-solid fa-cubes"></i></div><h2>Librerías necesarias</h2></div>
 <p>Elige siempre la versión para 1.20.1 y Forge.</p>
@@ -50,9 +70,841 @@
 <li class="rinnegan-card"><h3>Juega</h3><p>En el launcher elige el perfil Forge 1.20.1 y presiona Jugar.</p></li>
 </ol>
 </section>
+<section class="jutsu-panel" id="novedades-seccion">
+<div class="panel-heading"><div class="panel-icon red-icon"><i class="fa-solid fa-scroll"></i></div><h2>Todo lo nuevo</h2></div>
+<p>Mira todos los cambios de la versión 5.9.</p>
+<button type="button" class="btn-novedades" id="abrirNovedades" aria-haspopup="dialog"><i class="fa-solid fa-scroll" aria-hidden="true"></i><strong>Todo lo nuevo</strong><small>Versión 5.9</small></button>
+</section>
 <footer class="site-footer"><span class="brand-name">NYDo</span><p>Wiki del mod de Naruto para Minecraft.</p></footer>
 </main>
 
+<dialog class="novedades notranslate" translate="no" id="novedades" aria-labelledby="novedadesTitulo">
+  <div class="novedades-head">
+    <h2 id="novedadesTitulo">NYDo 5.9: La actualización interminable</h2>
+    <button type="button" id="cerrarNovedades" aria-label="Cerrar">&times;</button>
+  </div>
+  <div class="novedades-idiomas" role="group" aria-label="Idioma"><button type="button" data-idioma="es" aria-pressed="true">Español</button><button type="button" data-idioma="fr" aria-pressed="false">Français</button><button type="button" data-idioma="pt" aria-pressed="false">Português</button><button type="button" data-idioma="en" aria-pressed="false">English</button></div>
+<div class="novedades-body" lang="es" data-titulo="NYDo 5.9: La actualización interminable">
+<p>Cambios de la 5.6 a la 5.9. El combate y el RPG se conectan con un nuevo motor anatómico, medicina, cirugía, genética, transformaciones y más contenido para organizaciones y aldeas. Toca cada sección para abrirla.</p>
+<details><summary>Body Engine: anatomía, fatiga y lesiones</summary><ul><li>Nuevo motor anatómico central para jugadores y entidades compatibles.</li><li>El cuerpo se divide en seis zonas: cabeza, torso, brazo izquierdo, brazo derecho, pierna izquierda y pierna derecha.</li><li>Esfuerzo físico y fatiga acumulada según el movimiento, el taijutsu, el daño recibido y las transformaciones.</li><li>La fatiga, la estamina y las lesiones ahora son mecánicas separadas.</li><li>La resistencia física se integra con la progresión, los atributos físicos y el clan, sin una barra de XP corporal aparte.</li><li>Daño localizado: moretones, sobrecarga, fracturas, lesiones críticas y amputaciones en ciertas condiciones.</li><li>Las extremidades heridas o perdidas pueden afectar el movimiento, el combate y el uso de algunas técnicas.</li><li>Los datos biológicos y de cada extremidad se conservan tras la muerte para el manejo de cadáveres, la cirugía y la investigación de ADN.</li><li>Registro global de tejidos: vivos, muertos, almacenados o destruidos.</li><li>Nueva interfaz anatómica y HUD de daño para ver las zonas afectadas.</li><li>El menú B conecta las interfaces de Cuerpo, Taijutsu y Ocho Puertas, y mantiene el árbol de entrenamiento original.</li></ul></details>
+<details><summary>Ninjutsu médico, primeros auxilios y cirugía</summary><h4>Motor de procedimientos quirúrgicos</h4><ul><li>Reparación de tejidos.</li><li>Estabilización de lesiones.</li><li>Extracción de tejidos.</li><li>Trasplantes.</li><li>Adaptación de tejidos.</li></ul><ul><li>Ninjutsu médico ampliado, con mecánicas separadas para recuperar salud y tratar la anatomía.</li><li>Canalización médica de chakra con efectos visuales propios.</li><li>La Palma Mística y las técnicas médicas de combate se integran con el Body Engine.</li><li>Recuperar salud no repara automáticamente fracturas graves ni regenera extremidades.</li><li>Equipo de campo: vendas, férulas y suturas.</li><li>Diagnóstico por zonas y nuevas interfaces de tratamiento.</li><li>Consentimiento del jugador y validación de las cirugías.</li><li>Las cirugías tienen en cuenta materiales, chakra, estado del paciente e interrupciones.</li><li>Más interacciones con NPC médicos y estaciones de tratamiento.</li><li>Hospital de Konoha ampliado.</li><li>Transporte de pacientes y cadáveres.</li><li>Nuevas animaciones y efectos para diagnóstico, contacto, chakra y tratamientos.</li></ul></details>
+<details><summary>Genética, ADN y laboratorios</summary><h4>Nuevo equipo de laboratorio</h4><ul><li>Tanque de muestras biológicas.</li><li>Mesa de examen médico.</li><li>Secuenciador de genomas.</li><li>Sintetizador de sueros.</li><li>Otros instrumentos y materiales de investigación.</li></ul><ul><li>Sistema de genoma conectado a personajes, cadáveres y muestras biológicas.</li><li>La información genética registra el origen de cada tejido.</li><li>El ADN original y el de una extremidad trasplantada pueden tener orígenes distintos.</li><li>Muestras biológicas, chips genéticos y sueros.</li><li>Procesamiento genético, pruebas de compatibilidad y rastreo del origen biológico.</li><li>Base para investigar e incorporar rasgos y conocimientos de donantes.</li><li>La adquisición genética exige compatibilidad y progresión: tener el ADN de alguien no te da todas sus habilidades.</li><li>Interfaces para análisis anatómico, investigación de genomas y equipo de laboratorio.</li></ul></details>
+<details><summary>Ocho Puertas Internas (Hachimon)</summary><h4>Nuevas habilidades</h4><ul><li>Breach</li><li>Second Wind</li><li>Sky Step</li><li>Fault Line</li><li>Falling Star</li><li>Friction Drive</li><li>Vacuum Palm</li></ul><h4>Técnicas insignia renovadas</h4><ul><li>Asakujaku (Pavo Real de la Mañana)</li><li>Hirudora (Tigre del Mediodía)</li><li>Sekizō (Elefante del Atardecer)</li><li>Night Guy</li></ul><h4>Además</h4><ul><li>Nuevos movimientos, trayectorias, coreografías e impactos en las técnicas insignia.</li><li>Efectos visuales propios para cada puerta.</li><li>Estelas, vapor, presión de aire e impactos de combate.</li><li>Nuevas animaciones y presentación de la Octava Puerta.</li><li>Agotamiento, daño anatómico y consecuencias de la transformación.</li><li>Sobrecarga física terminal asociada a la Octava Puerta.</li><li>Interfaz dedicada a las Ocho Puertas.</li><li>Mejor integración en combate y base para compatibilidad futura con NPC.</li></ul><ul><li>Sistema rediseñado.</li><li>La progresión y activación se conectan con los datos del personaje y el Body Engine, con menos dependencia del sistema anterior basado en objetos.</li><li>Activación progresiva, requisitos de entrenamiento y costes físicos ligados al taijutsu.</li></ul></details>
+<details><summary>Orochimaru y marcas de maldición</summary><ul><li>Guarida ampliada con instalaciones subterráneas, laboratorios e infraestructura médica.</li><li>Nueva historia y campaña centradas en el laboratorio.</li><li>Objetivos con muestras, cadáveres, genomas, sueros, rescates y trasplantes.</li><li>Puedes obtener una marca de maldición hablando con Orochimaru, cumpliendo requisitos y eligiendo.</li><li>Ya no dependen solo de comandos de administrador.</li><li>Progresión de la Marca del Cielo.</li><li>Etapas de transformación, técnicas exclusivas y consecuencias físicas.</li><li>Animaciones, texturas, efectos y movimientos de combate por etapa.</li><li>Transformación alada avanzada.</li><li>Integración con el Body Engine: costes físicos, cambios de movilidad y sobrecarga.</li></ul></details>
+<details><summary>Akatsuki, organización jugable</summary><ul><li>Progresión, actividades y mecánicas propias.</li><li>Requisitos para ingresar, pruebas de iniciación y juramento.</li><li>Rangos e infamia.</li><li>Campaña de siete capítulos.</li><li>Pruebas contra miembros de Akatsuki y contratos adicionales.</li><li>Doctrinas y especializaciones que cambian el estilo de juego.</li><li>Mejores combates y comportamientos de jefes.</li><li>Nuevos ataques, avisos visuales y acciones únicas para varios miembros.</li><li>Capas de Akatsuki y arsenal ampliado.</li><li>Contenido sobre Samehada y la guadaña de Hidan.</li><li>Nuevas animaciones, texturas, efectos y rituales de iniciación.</li><li>Integración con guaridas, reputación, misiones y NPC.</li></ul></details>
+<details><summary>Edo Tensei y sistema de cadáveres</summary><ul><li>Nuevo Edo Tensei integrado con el Body Engine y los cadáveres de shinobi.</li><li>Ataúdes, rituales de resurrección, almacenamiento de cadáveres y entidades reanimadas.</li><li>Fases de preparación y control.</li><li>Se conservan la identidad del personaje y la custodia del cadáver.</li><li>Restricciones contra la duplicación de cadáveres y rituales.</li><li>Combate y repertorio de técnicas para los reanimados, con reglas y límites propios.</li><li>Los jugadores pueden volver tras morir bajo ciertas condiciones y preparativos.</li><li>Resurrección integrada en modo supervivencia.</li><li>Nuevas animaciones de ritual, efectos de ataúd y reconstrucción, y apariencias Edo Tensei.</li><li><strong>Importante:</strong> la resurrección en modo Hardcore necesita más pruebas. Reporta cualquier fallo.</li></ul></details>
+<details><summary>Aldeas vivas (Village Pulse)</summary><h4>Estados de la aldea</h4><ul><li>Paz</li><li>Rumores</li><li>Detonante</li><li>Guerra</li><li>Posguerra</li></ul><ul><li>Simulación de la aldea conectada al calendario del mundo y a las actividades de Konoha.</li><li>Peticiones y misiones ligadas a la oficina del Hokage y a las misiones existentes.</li><li>Variables persistentes: economía, suministros, moral, preparación defensiva y presión política.</li><li>Edictos del Daimyō, tensiones entre clanes e incidentes fronterizos.</li><li>La aldea cambia según el calendario y las acciones de los jugadores.</li><li>Más patrullas, reacciones de NPC y encuentros de conflicto.</li><li>Mejores rutinas diarias en Konoha.</li><li><em>Por ahora se centra en Konoha; las demás aldeas no tienen el mismo nivel de simulación.</em></li></ul></details>
+<details><summary>Clanes, dōjutsu y transformaciones</summary><h4>Clan Uzumaki</h4><ul><li>Mecánicas ampliadas.</li><li>Cadenas de chakra y habilidades de sellado.</li><li>Reglas de linaje y efectos propios.</li></ul><h4>Sharingan</h4><ul><li>Nueva percepción.</li><li>Observación y reconocimiento de objetivos.</li><li>Anticipación de ataques y oportunidades de evasión.</li><li>Ligado a la progresión ocular.</li></ul><h4>Enton y Amaterasu</h4><ul><li>Elemento Llama y Amaterasu ampliados.</li><li>Nuevos comportamientos y visuales de las llamas.</li></ul><h4>Bijū</h4><ul><li>Transformaciones ampliadas.</li><li>Contenido nuevo de Kurama de seis colas.</li><li>Nuevas animaciones y acciones de combate.</li></ul><h4>Senninka</h4><ul><li>Transformación ampliada.</li><li>Nuevos visuales y mecánicas de control físico.</li></ul></details>
+<details><summary>Jutsus, combate y visuales</summary><h4>Ninjutsu elemental</h4><ul><li>Elemento Hielo nuevo y mejorado: técnicas, superficies y un dragón de hielo.</li><li>Katon, Raiton y Suiton rediseñados y ampliados.</li><li>Mokuton y técnicas de arena ampliados.</li><li>Nuevas geometrías, impactos y comportamientos.</li></ul><h4>Taijutsu y movimiento</h4><ul><li>Combate y animaciones ampliados.</li><li>Movimientos inspirados en Rock Lee.</li><li>Más remates.</li><li>Más movilidad en combate.</li><li>Nuevos agarres y evasiones.</li></ul><h4>Invocaciones</h4><ul><li>Mecánicas mejoradas.</li><li>Más movimiento y combate para Gamabunta.</li></ul><h4>Motor de efectos visuales</h4><ul><li>Nuevos efectos, materiales, geometrías y capas de renderizado.</li><li>Biblioteca de animaciones ampliada.</li><li>Nuevas reacciones de cámara y presentación de combate.</li><li>Algunos jutsus se separan en módulos reutilizables para controlar mejor su ejecución.</li></ul></details>
+<details><summary>Mejoras técnicas y optimización</summary><ul><li>Módulos propios para Body Engine, medicina, Ocho Puertas, genética, Edo Tensei, organizaciones y estados del mundo.</li><li>Procesamiento por eventos en los sistemas nuevos.</li><li>Procesamiento por sesiones activas, presupuestos y comprobaciones escalonadas para reducir carga innecesaria.</li><li>Más validación desde el servidor.</li><li>Mejor sincronización y guardado de lesiones, muestras, cirugías y rituales.</li><li>Nuevas herramientas de inspección y pruebas internas.</li><li>Más componentes visuales en el cliente, recursos, animaciones y gráficos.</li><li>Registro de nuevas entidades, bloques, objetos y recursos.</li></ul></details>
+<details><summary>Estadísticas de desarrollo</summary><p>Son cambios en el código y los recursos; no miden funciones terminadas ni mejoras de rendimiento.</p><h4>Archivos Java</h4><ul><li>Antes: 2.510</li><li>Ahora: 3.032</li><li>Añadidos: 529</li><li>Modificados: 379</li><li>Eliminados: 7</li><li>Aumento neto: 522 (20,8 %)</li></ul><h4>Código y recursos en total</h4><ul><li>Añadidos: 1.151</li><li>Modificados: 424</li><li>Eliminados: 36</li><li>Total afectados: 1.611</li></ul></details>
+<h3>¿Qué sigue?</h3>
+<p>La 5.9 cierra una etapa importante. El desarrollo pasa a una reescritura completa en <strong>Minecraft 1.21.1 (NeoForge)</strong>, con una nueva base técnica, sistemas conectados y una experiencia shinobi más cohesionada.</p>
+<p>Reporta errores, cierres, problemas de sincronización o comportamientos raros de la 5.9. Gracias a todos los que han apoyado NYDo.</p>
+<p><strong>La actualización interminable por fin ha terminado. Nos vemos en la próxima generación de NYDo.</strong><br>— Yeyo y el equipo de NYDo</p>
+  </div>
+<div class="novedades-body" lang="fr" data-titulo="NYDo 5.9 : La mise à jour sans fin" hidden>
+<p>Changements de la 5.6 à la 5.9. Le combat et le RPG sont désormais reliés à un nouveau moteur anatomique, à la médecine, à la chirurgie, à la génétique, aux transformations et à du nouveau contenu pour les organisations et les villages. Touchez une section pour l'ouvrir.</p>
+<details><summary>Body Engine : anatomie, fatigue et blessures</summary>
+<ul>
+<li>Nouveau moteur anatomique central pour les joueurs et les entités compatibles.</li>
+<li>Le corps est divisé en six zones : tête, torse, bras gauche, bras droit, jambe gauche et jambe droite.</li>
+<li>Effort physique et fatigue accumulée selon les déplacements, le taijutsu, les dégâts reçus et les transformations.</li>
+<li>Fatigue, endurance et blessures sont désormais des mécaniques distinctes.</li>
+<li>La résistance physique s'intègre à la progression, aux attributs et au clan, sans barre d'XP corporelle séparée.</li>
+<li>Dégâts localisés : ecchymoses, surcharge, fractures, blessures critiques et amputations dans certaines conditions.</li>
+<li>Les membres blessés ou perdus peuvent affecter les déplacements, le combat et certaines techniques.</li>
+<li>Les données biologiques et celles de chaque membre sont conservées après la mort pour les cadavres, la chirurgie et la recherche ADN.</li>
+<li>Registre global des tissus : vivants, morts, stockés ou détruits.</li>
+<li>Nouvelle interface anatomique et HUD de dégâts.</li>
+<li>Le menu B relie les interfaces Corps, Taijutsu et Huit Portes, et conserve l'arbre d'entraînement d'origine.</li>
+</ul>
+</details>
+<details><summary>Ninjutsu médical, premiers soins et chirurgie</summary>
+<ul>
+<li>Ninjutsu médical étendu, avec des mécaniques séparées pour la santé et le traitement anatomique.</li>
+<li>Canalisation médicale du chakra avec effets visuels dédiés.</li>
+<li>La Paume Mystique et les techniques médicales de combat sont intégrées au Body Engine.</li>
+<li>Récupérer de la santé ne répare pas les fractures graves et ne régénère pas les membres.</li>
+<li>Matériel de terrain : bandages, attelles et sutures.</li>
+<li>Diagnostic par zone et nouvelles interfaces de traitement.</li>
+</ul>
+<h4>Procédures chirurgicales</h4>
+<ul>
+<li>Réparation des tissus.</li>
+<li>Stabilisation des blessures.</li>
+<li>Extraction de tissus.</li>
+<li>Transplantation.</li>
+<li>Adaptation des tissus.</li>
+</ul>
+<h4>Autres ajouts</h4>
+<ul>
+<li>Consentement du joueur et validation des opérations.</li>
+<li>Les opérations tiennent compte du matériel, du chakra, de l'état du patient et des interruptions.</li>
+<li>Plus d'interactions avec les PNJ médecins et postes de traitement.</li>
+<li>Hôpital de Konoha agrandi.</li>
+<li>Transport de patients et de cadavres.</li>
+<li>Nouvelles animations et effets pour le diagnostic, le contact, le chakra et les soins.</li>
+</ul>
+</details>
+<details><summary>Génétique, ADN et laboratoires</summary>
+<ul>
+<li>Système de génome relié aux personnages, cadavres et échantillons.</li>
+<li>L'information génétique suit l'origine de chaque tissu.</li>
+<li>L'ADN d'origine et celui d'un membre greffé peuvent avoir des origines différentes.</li>
+</ul>
+<h4>Nouvel équipement de laboratoire</h4>
+<ul>
+<li>Cuve à échantillons biologiques.</li>
+<li>Table d'examen médical.</li>
+<li>Séquenceur de génomes.</li>
+<li>Synthétiseur de sérums.</li>
+<li>Autres instruments et matériaux de recherche.</li>
+</ul>
+<h4>Recherche</h4>
+<ul>
+<li>Échantillons biologiques, puces génétiques et sérums.</li>
+<li>Traitement génétique, tests de compatibilité et suivi de l'origine biologique.</li>
+<li>Base pour étudier et intégrer les traits et connaissances des donneurs.</li>
+<li>L'acquisition génétique exige compatibilité et progression : posséder un ADN ne donne pas toutes ses capacités.</li>
+<li>Interfaces d'analyse anatomique, de recherche génomique et de laboratoire.</li>
+</ul>
+</details>
+<details><summary>Huit Portes intérieures (Hachimon)</summary>
+<ul>
+<li>Système repensé.</li>
+<li>La progression et l'activation sont liées aux données du personnage et au Body Engine, avec moins de dépendance à l'ancien système à base d'objets.</li>
+<li>Activation progressive, entraînement requis et coûts physiques liés au taijutsu.</li>
+</ul>
+<h4>Nouvelles capacités</h4>
+<ul>
+<li>Breach</li>
+<li>Second Wind</li>
+<li>Sky Step</li>
+<li>Fault Line</li>
+<li>Falling Star</li>
+<li>Friction Drive</li>
+<li>Vacuum Palm</li>
+</ul>
+<h4>Techniques emblématiques retravaillées</h4>
+<ul>
+<li>Asakujaku (Paon du Matin)</li>
+<li>Hirudora (Tigre de Midi)</li>
+<li>Sekizō (Éléphant du Soir)</li>
+<li>Night Guy</li>
+</ul>
+<h4>En plus</h4>
+<ul>
+<li>Nouveaux déplacements, trajectoires, chorégraphies et impacts.</li>
+<li>Effets visuels propres à chaque porte.</li>
+<li>Traînées, vapeur, pression de l'air et impacts de combat.</li>
+<li>Nouvelles animations pour la Huitième Porte.</li>
+<li>Épuisement, dégâts anatomiques et conséquences de la transformation.</li>
+<li>Surcharge physique terminale liée à la Huitième Porte.</li>
+<li>Interface dédiée aux Huit Portes.</li>
+<li>Meilleure intégration au combat et base pour une future compatibilité avec les PNJ.</li>
+</ul>
+</details>
+<details><summary>Orochimaru et marques maudites</summary>
+<ul>
+<li>Repaire agrandi avec installations souterraines, laboratoires et infrastructure médicale.</li>
+<li>Nouvelle histoire et campagne centrées sur le laboratoire.</li>
+<li>Objectifs avec échantillons, cadavres, génomes, sérums, sauvetages et greffes.</li>
+<li>Obtention d'une marque maudite auprès d'Orochimaru, avec conditions et choix.</li>
+<li>Elle ne dépend plus uniquement des commandes d'administrateur.</li>
+<li>Progression de la Marque du Ciel.</li>
+<li>Stades de transformation, techniques exclusives et conséquences physiques.</li>
+<li>Animations, textures, effets et mouvements de combat par stade.</li>
+<li>Transformation ailée avancée.</li>
+<li>Intégration au Body Engine : coûts physiques, mobilité et surcharge.</li>
+</ul>
+</details>
+<details><summary>Akatsuki, organisation jouable</summary>
+<ul>
+<li>Progression, activités et mécaniques propres.</li>
+<li>Conditions d'adhésion, épreuves d'initiation et serment.</li>
+<li>Rangs et infamie.</li>
+<li>Campagne en sept chapitres.</li>
+<li>Épreuves contre des membres d'Akatsuki et contrats supplémentaires.</li>
+<li>Doctrines et spécialisations qui influencent le style de jeu.</li>
+<li>Combats de boss améliorés.</li>
+<li>Nouvelles attaques, signaux visuels et actions uniques pour plusieurs membres.</li>
+<li>Manteaux d'Akatsuki et arsenal élargi.</li>
+<li>Contenu lié à Samehada et à la faux de Hidan.</li>
+<li>Nouvelles animations, textures, effets et rituels d'initiation.</li>
+<li>Intégration aux repaires, à la réputation, aux missions et aux PNJ.</li>
+</ul>
+</details>
+<details><summary>Edo Tensei et cadavres</summary>
+<ul>
+<li>Nouvel Edo Tensei intégré au Body Engine et aux cadavres de shinobi.</li>
+<li>Cercueils, rituels de résurrection, stockage de cadavres et entités réanimées.</li>
+<li>Phases de préparation et de contrôle.</li>
+<li>L'identité du personnage et la garde du cadavre sont préservées.</li>
+<li>Restrictions contre la duplication des cadavres et des rituels.</li>
+<li>Combat et techniques des réanimés, avec règles et limites propres.</li>
+<li>Les joueurs peuvent revenir après la mort sous certaines conditions.</li>
+<li>Résurrection intégrée au mode survie.</li>
+<li>Nouvelles animations de rituel, effets de cercueil et de reconstruction, et apparences Edo Tensei.</li>
+<li><strong>Important :</strong> la résurrection en mode Hardcore doit encore être testée. Signalez tout problème.</li>
+</ul>
+</details>
+<details><summary>Villages vivants (Village Pulse)</summary>
+<ul>
+<li>Simulation du village liée au calendrier du monde et aux activités de Konoha.</li>
+</ul>
+<h4>États du village</h4>
+<ul>
+<li>Paix</li>
+<li>Rumeurs</li>
+<li>Déclencheur</li>
+<li>Guerre</li>
+<li>Après-guerre</li>
+</ul>
+<h4>Mécaniques</h4>
+<ul>
+<li>Demandes et missions liées au bureau du Hokage et aux missions existantes.</li>
+<li>Variables persistantes : économie, ressources, moral, défense et pression politique.</li>
+<li>Édits du Daimyō, tensions entre clans et incidents frontaliers.</li>
+<li>Le village évolue selon le calendrier et les actions des joueurs.</li>
+<li>Plus de patrouilles, de réactions des PNJ et de rencontres de conflit.</li>
+<li>Routines quotidiennes de Konoha améliorées.</li>
+<li>Pour l'instant centré sur Konoha ; les autres villages n'ont pas le même niveau de simulation.</li>
+</ul>
+</details>
+<details><summary>Clans, dōjutsu et transformations</summary>
+<h4>Clan Uzumaki</h4>
+<ul>
+<li>Mécaniques étendues, chaînes de chakra, sceaux, règles de lignée et effets dédiés.</li>
+</ul>
+<h4>Sharingan</h4>
+<ul>
+<li>Nouvelle perception, observation et reconnaissance des cibles.</li>
+<li>Anticipation des attaques et esquives, liées à la progression oculaire.</li>
+</ul>
+<h4>Enton et Amaterasu</h4>
+<ul>
+<li>Techniques étendues, nouveaux comportements et visuels des flammes.</li>
+</ul>
+<h4>Bijū</h4>
+<ul>
+<li>Transformations étendues, contenu pour Kyūbi à six queues, nouvelles animations et actions.</li>
+</ul>
+<h4>Senninka</h4>
+<ul>
+<li>Transformation étendue, nouveaux visuels et contrôle physique.</li>
+</ul>
+</details>
+<details><summary>Jutsu, combat et visuels</summary>
+<h4>Ninjutsu élémentaire</h4>
+<ul>
+<li>Élément Glace nouveau et amélioré : techniques, surfaces et dragon de glace.</li>
+<li>Katon, Raiton et Suiton repensés et étendus.</li>
+<li>Mokuton et techniques de sable étendus.</li>
+<li>Nouvelles géométries, impacts et comportements.</li>
+</ul>
+<h4>Taijutsu et mouvement</h4>
+<ul>
+<li>Combat et animations étendus, mouvements inspirés de Rock Lee, nouveaux coups finaux.</li>
+<li>Plus de mobilité, nouvelles saisies et esquives.</li>
+</ul>
+<h4>Invocations</h4>
+<ul>
+<li>Mécaniques améliorées ; Gamabunta bouge et combat davantage.</li>
+</ul>
+<h4>Moteur d'effets visuels</h4>
+<ul>
+<li>Nouveaux effets, matériaux, géométries et couches de rendu.</li>
+<li>Plus d'animations, de réactions de caméra et de mise en scène.</li>
+<li>Certains jutsu sont séparés en modules réutilisables.</li>
+</ul>
+</details>
+<details><summary>Améliorations techniques et optimisation</summary>
+<ul>
+<li>Modules dédiés : Body Engine, médecine, Huit Portes, génétique, Edo Tensei, organisations et états du monde.</li>
+<li>Traitement par événements dans les nouveaux systèmes.</li>
+<li>Sessions actives, budgets de traitement et vérifications échelonnées pour réduire la charge inutile.</li>
+<li>Plus de validation côté serveur.</li>
+<li>Meilleure synchronisation et sauvegarde des blessures, échantillons, opérations et rituels.</li>
+<li>Nouveaux outils d'inspection et de test interne.</li>
+<li>Plus de composants côté client, de ressources et d'animations.</li>
+<li>Enregistrement de nouvelles entités, blocs et objets.</li>
+</ul>
+</details>
+<details><summary>Statistiques de développement</summary>
+<h4>Fichiers Java</h4>
+<ul>
+<li>Avant : 2 510</li>
+<li>Maintenant : 3 032</li>
+<li>Ajoutés : 529</li>
+<li>Modifiés : 379</li>
+<li>Supprimés : 7</li>
+<li>Augmentation nette : 522 (20,8 %)</li>
+</ul>
+<h4>Code et ressources</h4>
+<ul>
+<li>Ajoutés : 1 151</li>
+<li>Modifiés : 424</li>
+<li>Supprimés : 36</li>
+<li>Total touchés : 1 611</li>
+</ul>
+<p>Ces chiffres concernent le code et les ressources ; ils ne mesurent ni les fonctionnalités terminées ni les performances.</p>
+</details>
+<h3>Et ensuite ?</h3>
+<p>La 5.9 clôt un chapitre important. Le développement passe à une réécriture complète sur <strong>Minecraft 1.21.1 (NeoForge)</strong>, avec une nouvelle base technique, des systèmes connectés et une expérience shinobi plus cohérente.</p>
+<p>Signalez les bugs, plantages et problèmes de synchronisation de la 5.9. Merci à tous ceux qui ont soutenu NYDo.</p>
+<p><strong>La mise à jour sans fin est enfin terminée. Rendez-vous dans la prochaine génération de NYDo.</strong> — Yeyo et l'équipe NYDo</p>
+</div>
+<div class="novedades-body" lang="pt" data-titulo="NYDo 5.9: A atualização sem fim" hidden>
+<p>Mudanças da 5.6 à 5.9. O combate e o RPG agora se conectam a um novo motor anatômico, medicina, cirurgia, genética, transformações e mais conteúdo para organizações e vilas. Toque em uma seção para abri-la.</p>
+<details><summary>Body Engine: anatomia, fadiga e lesões</summary>
+<ul>
+<li>Novo motor anatômico central para jogadores e entidades compatíveis.</li>
+<li>O corpo se divide em seis regiões: cabeça, tronco, braço esquerdo, braço direito, perna esquerda e perna direita.</li>
+<li>Esforço físico e fadiga acumulada conforme movimento, taijutsu, dano recebido e transformações.</li>
+<li>Fadiga, estamina e lesões agora são mecânicas separadas.</li>
+<li>A resistência física se integra à progressão, aos atributos e ao clã, sem uma barra de XP corporal separada.</li>
+<li>Dano localizado: hematomas, sobrecarga, fraturas, lesões críticas e amputações em certas condições.</li>
+<li>Membros feridos ou perdidos podem afetar o movimento, o combate e algumas técnicas.</li>
+<li>Dados biológicos e de cada membro são preservados após a morte para cadáveres, cirurgia e pesquisa de DNA.</li>
+<li>Registro global de tecidos: vivos, mortos, armazenados ou destruídos.</li>
+<li>Nova interface anatômica e HUD de dano.</li>
+<li>O menu B conecta as interfaces de Corpo, Taijutsu e Oito Portões e mantém a árvore de treino original.</li>
+</ul>
+</details>
+<details><summary>Ninjutsu médico, primeiros socorros e cirurgia</summary>
+<ul>
+<li>Ninjutsu médico ampliado, com mecânicas separadas para saúde e tratamento anatômico.</li>
+<li>Canalização médica de chakra com efeitos visuais próprios.</li>
+<li>A Palma Mística e as técnicas médicas de combate se integram ao Body Engine.</li>
+<li>Recuperar saúde não conserta fraturas graves nem regenera membros.</li>
+<li>Equipamento de campo: bandagens, talas e suturas.</li>
+<li>Diagnóstico por região e novas interfaces de tratamento.</li>
+</ul>
+<h4>Procedimentos cirúrgicos</h4>
+<ul>
+<li>Reparo de tecidos.</li>
+<li>Estabilização de lesões.</li>
+<li>Extração de tecidos.</li>
+<li>Transplante.</li>
+<li>Adaptação de tecidos.</li>
+</ul>
+<h4>Outras novidades</h4>
+<ul>
+<li>Consentimento do jogador e validação das cirurgias.</li>
+<li>As cirurgias consideram materiais, chakra, estado do paciente e interrupções.</li>
+<li>Mais interações com NPCs médicos e estações de tratamento.</li>
+<li>Hospital de Konoha ampliado.</li>
+<li>Transporte de pacientes e cadáveres.</li>
+<li>Novas animações e efeitos para diagnóstico, contato, chakra e tratamentos.</li>
+</ul>
+</details>
+<details><summary>Genética, DNA e laboratórios</summary>
+<ul>
+<li>Sistema de genoma ligado a personagens, cadáveres e amostras.</li>
+<li>A informação genética registra a origem de cada tecido.</li>
+<li>O DNA original e o de um membro transplantado podem ter origens diferentes.</li>
+</ul>
+<h4>Novo equipamento de laboratório</h4>
+<ul>
+<li>Tanque de amostras biológicas.</li>
+<li>Mesa de exame médico.</li>
+<li>Sequenciador de genomas.</li>
+<li>Sintetizador de soros.</li>
+<li>Outros instrumentos e materiais de pesquisa.</li>
+</ul>
+<h4>Pesquisa</h4>
+<ul>
+<li>Amostras biológicas, chips genéticos e soros.</li>
+<li>Processamento genético, testes de compatibilidade e rastreio da origem biológica.</li>
+<li>Base para pesquisar e incorporar traços e conhecimentos de doadores.</li>
+<li>A aquisição genética exige compatibilidade e progressão: ter o DNA de alguém não dá todas as habilidades.</li>
+<li>Interfaces de análise anatômica, pesquisa genômica e laboratório.</li>
+</ul>
+</details>
+<details><summary>Oito Portões Internos (Hachimon)</summary>
+<ul>
+<li>Sistema reformulado.</li>
+<li>Progressão e ativação ligadas aos dados do personagem e ao Body Engine, com menos dependência do antigo sistema baseado em itens.</li>
+<li>Ativação progressiva, requisitos de treino e custos físicos ligados ao taijutsu.</li>
+</ul>
+<h4>Novas habilidades</h4>
+<ul>
+<li>Breach</li>
+<li>Second Wind</li>
+<li>Sky Step</li>
+<li>Fault Line</li>
+<li>Falling Star</li>
+<li>Friction Drive</li>
+<li>Vacuum Palm</li>
+</ul>
+<h4>Técnicas principais renovadas</h4>
+<ul>
+<li>Asakujaku (Pavão da Manhã)</li>
+<li>Hirudora (Tigre do Meio-dia)</li>
+<li>Sekizō (Elefante do Entardecer)</li>
+<li>Night Guy</li>
+</ul>
+<h4>Além disso</h4>
+<ul>
+<li>Novos movimentos, trajetórias, coreografias e impactos.</li>
+<li>Efeitos visuais próprios para cada portão.</li>
+<li>Rastros, vapor, pressão do ar e impactos de combate.</li>
+<li>Novas animações para o Oitavo Portão.</li>
+<li>Exaustão, dano anatômico e consequências da transformação.</li>
+<li>Sobrecarga física terminal ligada ao Oitavo Portão.</li>
+<li>Interface dedicada aos Oito Portões.</li>
+<li>Melhor integração ao combate e base para futura compatibilidade com NPCs.</li>
+</ul>
+</details>
+<details><summary>Orochimaru e marcas da maldição</summary>
+<ul>
+<li>Esconderijo ampliado com instalações subterrâneas, laboratórios e infraestrutura médica.</li>
+<li>Nova história e campanha focadas no laboratório.</li>
+<li>Objetivos com amostras, cadáveres, genomas, soros, resgates e transplantes.</li>
+<li>Obtenha uma marca da maldição com Orochimaru, cumprindo requisitos e escolhendo.</li>
+<li>Ela não depende mais só de comandos de administrador.</li>
+<li>Progressão da Marca do Céu.</li>
+<li>Estágios de transformação, técnicas exclusivas e consequências físicas.</li>
+<li>Animações, texturas, efeitos e golpes por estágio.</li>
+<li>Transformação alada avançada.</li>
+<li>Integração com o Body Engine: custos físicos, mobilidade e sobrecarga.</li>
+</ul>
+</details>
+<details><summary>Akatsuki, organização jogável</summary>
+<ul>
+<li>Progressão, atividades e mecânicas próprias.</li>
+<li>Requisitos de entrada, provas de iniciação e juramento.</li>
+<li>Patentes e infâmia.</li>
+<li>Campanha de sete capítulos.</li>
+<li>Provas contra membros da Akatsuki e contratos adicionais.</li>
+<li>Doutrinas e especializações que mudam o estilo de jogo.</li>
+<li>Combates de chefes melhorados.</li>
+<li>Novos ataques, avisos visuais e ações únicas para vários membros.</li>
+<li>Mantos da Akatsuki e arsenal ampliado.</li>
+<li>Conteúdo sobre a Samehada e a foice de Hidan.</li>
+<li>Novas animações, texturas, efeitos e rituais de iniciação.</li>
+<li>Integração com esconderijos, reputação, missões e NPCs.</li>
+</ul>
+</details>
+<details><summary>Edo Tensei e cadáveres</summary>
+<ul>
+<li>Novo Edo Tensei integrado ao Body Engine e aos cadáveres de shinobi.</li>
+<li>Caixões, rituais de ressurreição, armazenamento de cadáveres e entidades reanimadas.</li>
+<li>Fases de preparação e controle.</li>
+<li>A identidade do personagem e a custódia do cadáver são preservadas.</li>
+<li>Restrições contra duplicação de cadáveres e rituais.</li>
+<li>Combate e técnicas dos reanimados, com regras e limites próprios.</li>
+<li>Os jogadores podem voltar após a morte sob certas condições.</li>
+<li>Ressurreição integrada ao modo sobrevivência.</li>
+<li>Novas animações de ritual, efeitos de caixão e reconstrução e aparências Edo Tensei.</li>
+<li><strong>Importante:</strong> a ressurreição no modo Hardcore precisa de mais testes. Relate qualquer problema.</li>
+</ul>
+</details>
+<details><summary>Vilas vivas (Village Pulse)</summary>
+<ul>
+<li>Simulação da vila ligada ao calendário do mundo e às atividades de Konoha.</li>
+</ul>
+<h4>Estados da vila</h4>
+<ul>
+<li>Paz</li>
+<li>Rumores</li>
+<li>Estopim</li>
+<li>Guerra</li>
+<li>Pós-guerra</li>
+</ul>
+<h4>Mecânicas</h4>
+<ul>
+<li>Pedidos e missões ligados ao escritório do Hokage e às missões existentes.</li>
+<li>Variáveis persistentes: economia, suprimentos, moral, defesa e pressão política.</li>
+<li>Éditos do Daimyō, tensões entre clãs e incidentes de fronteira.</li>
+<li>A vila muda conforme o calendário e as ações dos jogadores.</li>
+<li>Mais patrulhas, reações de NPCs e encontros de conflito.</li>
+<li>Rotinas diárias de Konoha melhoradas.</li>
+<li>Por enquanto focado em Konoha; as outras vilas não têm o mesmo nível de simulação.</li>
+</ul>
+</details>
+<details><summary>Clãs, dōjutsu e transformações</summary>
+<h4>Clã Uzumaki</h4>
+<ul>
+<li>Mecânicas ampliadas, correntes de chakra, selamentos, regras de linhagem e efeitos próprios.</li>
+</ul>
+<h4>Sharingan</h4>
+<ul>
+<li>Nova percepção, observação e reconhecimento de alvos.</li>
+<li>Antecipação de ataques e esquivas, ligadas à progressão ocular.</li>
+</ul>
+<h4>Enton e Amaterasu</h4>
+<ul>
+<li>Técnicas ampliadas, novos comportamentos e visuais das chamas.</li>
+</ul>
+<h4>Bijū</h4>
+<ul>
+<li>Transformações ampliadas, conteúdo da Kurama de seis caudas, novas animações e ações.</li>
+</ul>
+<h4>Senninka</h4>
+<ul>
+<li>Transformação ampliada, novos visuais e controle físico.</li>
+</ul>
+</details>
+<details><summary>Jutsus, combate e visuais</summary>
+<h4>Ninjutsu elemental</h4>
+<ul>
+<li>Elemento Gelo novo e melhorado: técnicas, superfícies e um dragão de gelo.</li>
+<li>Katon, Raiton e Suiton reformulados e ampliados.</li>
+<li>Mokuton e técnicas de areia ampliados.</li>
+<li>Novas geometrias, impactos e comportamentos.</li>
+</ul>
+<h4>Taijutsu e movimento</h4>
+<ul>
+<li>Combate e animações ampliados, golpes inspirados em Rock Lee, novos finalizadores.</li>
+<li>Mais mobilidade, novos agarrões e esquivas.</li>
+</ul>
+<h4>Invocações</h4>
+<ul>
+<li>Mecânicas melhoradas; Gamabunta se move e luta mais.</li>
+</ul>
+<h4>Motor de efeitos visuais</h4>
+<ul>
+<li>Novos efeitos, materiais, geometrias e camadas de renderização.</li>
+<li>Mais animações, reações de câmera e apresentação de combate.</li>
+<li>Alguns jutsus separados em módulos reutilizáveis.</li>
+</ul>
+</details>
+<details><summary>Melhorias técnicas e otimização</summary>
+<ul>
+<li>Módulos próprios: Body Engine, medicina, Oito Portões, genética, Edo Tensei, organizações e estados do mundo.</li>
+<li>Processamento por eventos nos novos sistemas.</li>
+<li>Sessões ativas, limites de processamento e verificações escalonadas para reduzir carga desnecessária.</li>
+<li>Mais validação no servidor.</li>
+<li>Melhor sincronização e salvamento de lesões, amostras, cirurgias e rituais.</li>
+<li>Novas ferramentas de inspeção e testes internos.</li>
+<li>Mais componentes no cliente, recursos e animações.</li>
+<li>Registro de novas entidades, blocos e itens.</li>
+</ul>
+</details>
+<details><summary>Estatísticas de desenvolvimento</summary>
+<h4>Arquivos Java</h4>
+<ul>
+<li>Antes: 2.510</li>
+<li>Agora: 3.032</li>
+<li>Adicionados: 529</li>
+<li>Modificados: 379</li>
+<li>Removidos: 7</li>
+<li>Aumento líquido: 522 (20,8%)</li>
+</ul>
+<h4>Código e recursos</h4>
+<ul>
+<li>Adicionados: 1.151</li>
+<li>Modificados: 424</li>
+<li>Removidos: 36</li>
+<li>Total afetado: 1.611</li>
+</ul>
+<p>Esses números são de código e recursos; não medem funções concluídas nem desempenho.</p>
+</details>
+<h3>E agora?</h3>
+<p>A 5.9 encerra um capítulo importante. O desenvolvimento passa para uma reescrita completa em <strong>Minecraft 1.21.1 (NeoForge)</strong>, com nova base técnica, sistemas conectados e uma experiência shinobi mais coesa.</p>
+<p>Relate bugs, travamentos e problemas de sincronização da 5.9. Obrigado a todos que apoiaram o NYDo.</p>
+<p><strong>A atualização sem fim finalmente terminou. Até a próxima geração do NYDo.</strong> — Yeyo e a equipe NYDo</p>
+</div>
+<div class="novedades-body" lang="en" data-titulo="NYDO 5.9: The Never-Ending Update" hidden>
+<p>NYDO 5.9 represents a major expansion of the mod's gameplay and technical foundations. Existing combat and RPG mechanics are now connected to a new anatomical engine, medical procedures, surgery, genetics, advanced physical transformations, and expanded content for organizations and villages.</p>
+<p>This update also introduces new animations, jutsu, visual effects, and technical systems designed to support more complex gameplay mechanics.</p>
+<details><summary>Body Engine — Anatomy, Fatigue &amp; Injuries</summary>
+<ul>
+<li>Introduced a centralized anatomical engine for players and compatible entities.</li>
+<li>The body is divided into six individual regions: head, torso, left arm, right arm, left leg, and right leg.</li>
+<li>Introduced physical strain and accumulated fatigue affected by movement, taijutsu, incoming damage, and transformations.</li>
+<li>Physical fatigue, stamina, and injuries are now treated as separate mechanics.</li>
+<li>Physical resistance is integrated with existing character progression, physical attributes, and clan characteristics without introducing a separate Body XP bar.</li>
+<li>Introduced localized damage, including bruises, physical overload, fractures, critical injuries, and amputations under specific conditions.</li>
+<li>Injured or missing limbs can affect movement, combat, and the ability to perform certain techniques.</li>
+<li>Biological information and individual limb data are preserved after death for corpse management, surgery, and DNA research.</li>
+<li>Introduced a global tissue registry that distinguishes between living, deceased, stored, and destroyed biological tissue.</li>
+<li>Added a new anatomical interface and damage HUD, allowing players to identify affected body regions.</li>
+<li>The B menu now connects the Body, Taijutsu, and Eight Inner Gates interfaces while preserving the original training tree.</li>
+</ul>
+</details>
+<details><summary>Medical Ninjutsu, First Aid &amp; Surgery</summary>
+<ul>
+<li>Expanded medical ninjutsu with separate mechanics for health restoration and anatomical treatment.</li>
+<li>Introduced chakra-based medical channeling with dedicated visual effects.</li>
+<li>Mystical Palm Technique and combat-oriented medical techniques are now integrated with the Body Engine.</li>
+<li>Restoring health does not automatically repair severe fractures or regenerate missing limbs.</li>
+<li>Introduced field treatment equipment, including bandages, splints, and sutures.</li>
+<li>Added regional diagnosis and new medical treatment interfaces.</li>
+<li>Introduced a surgical procedure engine supporting:</li>
+<li>Tissue repair.</li>
+<li>Injury stabilization.</li>
+<li>Tissue extraction.</li>
+<li>Transplantation.</li>
+<li>Tissue adaptation.</li>
+<li>Added player consent and surgical validation mechanics.</li>
+<li>Surgical procedures account for required materials, chakra, patient conditions, and interruptions.</li>
+<li>Expanded medical NPC interactions and treatment stations.</li>
+<li>Expanded Konoha's hospital infrastructure.</li>
+<li>Added patient and corpse transportation mechanics.</li>
+<li>Introduced new medical animations and visual effects for diagnosis, physical contact, chakra channeling, and treatment procedures.</li>
+</ul>
+</details>
+<details><summary>Genetic Research, DNA &amp; Laboratories</summary>
+<ul>
+<li>Introduced a genome system connected to characters, corpses, and biological samples.</li>
+<li>Genetic information now tracks the original source of biological tissue.</li>
+<li>A character's original DNA and the DNA of a transplanted limb can retain different genetic origins.</li>
+<li>Introduced new laboratory equipment:</li>
+<li>Biological Sample Tank.</li>
+<li>Medical Examination Table.</li>
+<li>Genome Sequencer.</li>
+<li>Serum Synthesizer.</li>
+<li>Additional research instruments and materials.</li>
+<li>Added biological samples, genetic chips, and serums.</li>
+<li>Introduced genetic processing, compatibility checks, and biological origin tracking.</li>
+<li>Established the foundation for researching and incorporating donor characteristics and knowledge.</li>
+<li>Genetic acquisition is restricted by compatibility and progression requirements. Obtaining someone's DNA does not automatically grant all of their abilities.</li>
+<li>Added dedicated interfaces for anatomical analysis, genome research, and laboratory equipment.</li>
+</ul>
+</details>
+<details><summary>Eight Inner Gates — Hachimon</summary>
+<ul>
+<li>Reworked the Eight Inner Gates system.</li>
+<li>Gate progression and activation are now directly connected to character data and the Body Engine, reducing reliance on the previous item-based implementation.</li>
+<li>Introduced progressive gate activation, training requirements, and physical costs connected to taijutsu progression.</li>
+</ul>
+<h4>New Gate Abilities</h4>
+<ul>
+<li>Breach.</li>
+<li>Second Wind.</li>
+<li>Sky Step.</li>
+<li>Fault Line.</li>
+<li>Falling Star.</li>
+<li>Friction Drive.</li>
+<li>Vacuum Palm.</li>
+</ul>
+<h4>Reworked Signature Techniques</h4>
+<ul>
+<li>Asakujaku — Morning Peacock.</li>
+<li>Hirudora — Daytime Tiger.</li>
+<li>Sekizō — Evening Elephant.</li>
+<li>Night Guy.</li>
+</ul>
+<p>These techniques feature new movement components, trajectories, combat choreography, and impact effects.</p>
+<h4>Additional Improvements</h4>
+<ul>
+<li>Dedicated visual effects for individual gates.</li>
+<li>New movement trails, steam effects, air pressure effects, and combat impacts.</li>
+<li>New animations and visual presentation for the Eighth Gate.</li>
+<li>Integrated physical exhaustion, anatomical damage, and transformation-related consequences.</li>
+<li>Introduced terminal physical overload associated with the Eighth Gate.</li>
+<li>Added a dedicated Eight Inner Gates interface.</li>
+<li>Improved combat integration and established foundations for future NPC compatibility.</li>
+</ul>
+</details>
+<details><summary>Orochimaru &amp; Curse Marks</summary>
+<ul>
+<li>Expanded Orochimaru's hideout with underground facilities, research laboratories, and medical infrastructure.</li>
+<li>Introduced a new laboratory-focused storyline and campaign.</li>
+<li>Added objectives involving biological samples, corpses, genomes, serums, rescue operations, and transplants.</li>
+<li>Players can now interact with Orochimaru to obtain a Curse Mark through dedicated requirements and selection mechanics.</li>
+<li>Curse Mark acquisition is no longer exclusively dependent on administrative commands.</li>
+<li>Introduced progression for the Curse Mark of Heaven.</li>
+<li>Added transformation stages, exclusive techniques, and physical consequences.</li>
+<li>Introduced dedicated animations, textures, visual effects, and combat movements for different transformation stages.</li>
+<li>Added an advanced winged transformation.</li>
+<li>Integrated Curse Mark transformations with the Body Engine, including physical costs, mobility changes, and anatomical overload.</li>
+</ul>
+</details>
+<details><summary>Akatsuki — Playable Organization</summary>
+<p>Akatsuki has been expanded into a playable organization featuring its own progression, activities, and gameplay mechanics.</p>
+<ul>
+<li>Introduced organization membership requirements.</li>
+<li>Added initiation trials and an oath system.</li>
+<li>Introduced rank and infamy progression.</li>
+<li>Added a seven-chapter Akatsuki campaign.</li>
+<li>Introduced trials against Akatsuki members and additional contracts.</li>
+<li>Added organizational doctrines and specializations that influence gameplay styles.</li>
+<li>Improved boss encounters and combat behaviors.</li>
+<li>Added new attacks, visual attack telegraphs, and unique actions for several Akatsuki members.</li>
+<li>Added Akatsuki cloaks and expanded the organization's arsenal.</li>
+<li>Introduced additional content related to Samehada and Hidan's scythe.</li>
+<li>Added new animations, textures, visual effects, and initiation rituals.</li>
+<li>Integrated the organization with existing hideouts, reputation systems, missions, and NPCs.</li>
+</ul>
+</details>
+<details><summary>Edo Tensei &amp; Corpse System</summary>
+<ul>
+<li>Introduced a new Edo Tensei system integrated with the Body Engine and shinobi corpses.</li>
+<li>Added coffins, resurrection rituals, corpse storage, and reanimated entities.</li>
+<li>Introduced preparation and control stages for reanimation procedures.</li>
+<li>Character identity and corpse custody are preserved throughout the process.</li>
+<li>Added duplication restrictions for corpses and resurrection rituals.</li>
+<li>Introduced combat behaviors and technique repertoires for reanimated shinobi, with dedicated rules and limitations.</li>
+<li>Added a system allowing players to return after death under specific conditions and preparations.</li>
+<li>Introduced survival-mode integration for resurrection mechanics.</li>
+<li>Added new ritual animations, coffin effects, reconstruction effects, and Edo Tensei appearances.</li>
+</ul>
+<p><strong>Important:</strong> Resurrection mechanics in Hardcore mode require additional testing. Please report any unexpected behavior.</p>
+</details>
+<details><summary>Living Villages — Village Pulse</summary>
+<p>Introduced Village Pulse, a dynamic village simulation system connected to the world's calendar and Konoha's activities.</p>
+<h4>Dynamic Village States</h4>
+<ul>
+<li>Peace.</li>
+<li>Rumors.</li>
+<li>Trigger.</li>
+<li>War.</li>
+<li>Post-War.</li>
+</ul>
+<h4>Village Mechanics</h4>
+<ul>
+<li>Introduced dynamic requests and missions connected to the Hokage's office and existing mission systems.</li>
+<li>Added persistent village variables, including:</li>
+<li>Economy.</li>
+<li>Supplies.</li>
+<li>Morale.</li>
+<li>Defensive readiness.</li>
+<li>Political pressure.</li>
+<li>Introduced Daimyō edicts, clan tensions, and border events.</li>
+<li>Village conditions can change according to the world calendar and player actions.</li>
+<li>Expanded patrols, NPC reactions, and conflict-related encounters.</li>
+<li>Improved Konoha's existing daily routines and activities.</li>
+</ul>
+<p><strong>Note:</strong> Village Pulse currently focuses primarily on Konoha. Other villages do not yet feature an equivalent level of simulation.</p>
+</details>
+<details><summary>Clans, Dōjutsu &amp; Transformations</summary>
+<h4>Uzumaki Clan</h4>
+<ul>
+<li>Expanded Uzumaki clan mechanics.</li>
+<li>Added chakra chain techniques and sealing abilities.</li>
+<li>Introduced lineage-related rules and dedicated visual effects.</li>
+</ul>
+<h4>Sharingan</h4>
+<ul>
+<li>Introduced new Sharingan perception mechanics.</li>
+<li>Added observation and target recognition.</li>
+<li>Introduced attack anticipation and evasion opportunities.</li>
+<li>Connected these mechanics to ocular progression.</li>
+</ul>
+<h4>Enton &amp; Amaterasu</h4>
+<ul>
+<li>Expanded Blaze Release and Amaterasu techniques.</li>
+<li>Added new flame behaviors and visual components.</li>
+</ul>
+<h4>Tailed Beast Transformations</h4>
+<ul>
+<li>Expanded existing Bijū transformation mechanics.</li>
+<li>Introduced additional content for Kurama's Six-Tails transformation.</li>
+<li>Added new transformation animations and combat actions.</li>
+</ul>
+<h4>Senninka</h4>
+<ul>
+<li>Expanded Senninka transformation mechanics.</li>
+<li>Added new visual components and physical control mechanics.</li>
+</ul>
+</details>
+<details><summary>Jutsu, Combat &amp; Visual Improvements</summary>
+<h4>Elemental Ninjutsu</h4>
+<ul>
+<li>Introduced new Ice Release implementations and improvements.</li>
+<li>Added ice techniques, ice surfaces, and an ice dragon.</li>
+<li>Reworked and expanded Fire Release techniques.</li>
+<li>Reworked and expanded Lightning Release techniques.</li>
+<li>Reworked and expanded Water Release techniques.</li>
+<li>Expanded Wood Release techniques.</li>
+<li>Expanded sand-based techniques.</li>
+<li>Added new technique geometries, impact effects, and specialized behaviors.</li>
+</ul>
+<h4>Taijutsu &amp; Movement</h4>
+<ul>
+<li>Expanded taijutsu combat mechanics and animations.</li>
+<li>Added new Rock Lee-inspired movements.</li>
+<li>Introduced additional finishing moves.</li>
+<li>Expanded combat mobility.</li>
+<li>Added new grabs and evasive movements.</li>
+</ul>
+<h4>Summoning</h4>
+<ul>
+<li>Improved summoning-related mechanics.</li>
+<li>Expanded Gamabunta's movement and combat components.</li>
+</ul>
+<h4>Visual Effects Engine</h4>
+<ul>
+<li>Expanded NYDO's visual effects engine.</li>
+<li>Introduced new effects, materials, and geometries.</li>
+<li>Added new rendering layers.</li>
+<li>Expanded the animation library.</li>
+<li>Added new camera responses and combat presentation effects.</li>
+<li>Further separated certain jutsu behaviors into reusable modules for improved execution control.</li>
+</ul>
+</details>
+<details><summary>Technical Improvements &amp; Optimization</summary>
+<ul>
+<li>Introduced specialized technical modules for:</li>
+<li>Body Engine.</li>
+<li>Medical Engine.</li>
+<li>Eight Inner Gates.</li>
+<li>Genetics.</li>
+<li>Edo Tensei.</li>
+<li>Organizations.</li>
+<li>Dynamic world states.</li>
+<li>Introduced event-driven processing in newly developed systems.</li>
+<li>Implemented active-session processing, processing budgets, and staggered checks to reduce unnecessary workloads.</li>
+<li>Expanded server-authoritative validation.</li>
+<li>Improved synchronization and persistence for injuries, biological samples, surgical procedures, and resurrection rituals.</li>
+<li>Added new inspection and internal testing tools.</li>
+<li>Expanded client-side presentation components.</li>
+<li>Expanded graphical resources, animations, and visual assets.</li>
+<li>Registered new entities, blocks, items, and associated resources.</li>
+</ul>
+</details>
+<details><summary>Development Statistics</summary>
+<h4>Java Source Code</h4>
+<ul>
+<li>Previous Java files: 2,510</li>
+<li>Current Java files: 3,032</li>
+<li>Java files added: 529</li>
+<li>Java files modified: 379</li>
+<li>Java files removed: 7</li>
+<li>Net Java file increase: 522</li>
+<li>Source code file growth: 20.8%</li>
+</ul>
+<h4>Overall Code &amp; Resources</h4>
+<ul>
+<li>Files added: 1,151</li>
+<li>Files modified: 424</li>
+<li>Files removed: 36</li>
+<li>Total affected files: 1,611</li>
+</ul>
+<p>These statistics represent changes across the source code and resources. They do not represent the number of completed gameplay features or measured performance improvements.</p>
+</details>
+<h3>What's Next?</h3>
+<p>NYDO 5.9 marks the end of an important chapter in the project's development.</p>
+<p>Development is moving toward a complete rewrite on <strong>Minecraft 1.21.1 — NeoForge</strong>, with a new technical foundation, interconnected gameplay systems, and a more cohesive shinobi experience.</p>
+<p>Please report any bugs, crashes, synchronization issues, or unexpected behavior you encounter while playing 5.9.</p>
+<p>Thank you to everyone who has supported NYDO throughout its development.</p>
+<p><strong>The Never-Ending Update has finally come to an end.</strong></p>
+<p><strong>See you in the next generation of NYDO.</strong></p>
+<p>— Yeyo &amp; the NYDO Team</p>
+</div>
+</dialog>
+
+<script>
+(() => {
+  const modal = document.getElementById("novedades");
+  document.getElementById("abrirNovedades").addEventListener("click", () => modal.showModal());
+  document.getElementById("cerrarNovedades").addEventListener("click", () => modal.close());
+  const idiomas = modal.querySelectorAll("[data-idioma]");
+  const cambiar = (id) => {
+    modal.querySelectorAll(".novedades-body").forEach((c) => {
+      c.hidden = c.lang !== id;
+      if (!c.hidden) document.getElementById("novedadesTitulo").textContent = c.dataset.titulo;
+    });
+    idiomas.forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === id));
+  };
+  idiomas.forEach((b) => b.addEventListener("click", () => cambiar(b.dataset.idioma)));
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+})();
+</script>
 <script src="js/script.js"></script>
 <script src="js/translate.js"></script>
 <script src="js/mobile-nav.js"></script>
